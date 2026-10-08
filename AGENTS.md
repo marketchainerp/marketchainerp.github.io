@@ -26,7 +26,7 @@ Preserve existing UI, layout, branding, animations, components, and working feat
 
 Inspect the existing project and identify:
 
-- Framework and version (Next.js, React, etc.)
+- Framework and version (Next.js, React, Lucide-React, etc.)
 - Existing routes and page structure
 - Current landing page components
 - Existing design tokens and CSS conventions

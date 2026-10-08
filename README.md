@@ -1,6 +1,6 @@
 # MarketChain ERP — Landing Page
 
-Production-quality landing page for MarketChain ERP, built with React,
+Production-quality landing page for MarketChain ERP, built with Next.js, React,
 TypeScript, Tailwind CSS, and lucide-react icons.
 
 ## Getting started
@@ -8,13 +8,17 @@ TypeScript, Tailwind CSS, and lucide-react icons.
 ```bash
 npm install
 npm run dev       # local dev server
-npm run build      # production build → dist/
+npm run build      # production build
+npm run start      # serve the production build
 ```
 
 ## Structure
 
 ```
 src/
+  app/
+    layout.tsx               root HTML shell + metadata
+    page.tsx                 assembles all landing sections
   components/
     Navbar.tsx              sticky nav, mobile menu
     Hero.tsx                headline + CTA + dashboard preview
@@ -34,7 +38,6 @@ src/
   hooks/
     useInView.ts             single scroll-triggered reveal, used sparingly
   index.css                  Tailwind layers + custom keyframes
-  App.tsx                    assembles all sections
 tailwind.config.js           design tokens (navy / teal / signal colors)
 ```
 

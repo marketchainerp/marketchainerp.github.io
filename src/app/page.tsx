@@ -1,0 +1,35 @@
+import Benefits from "../components/Benefits";
+import CTA from "../components/CTA";
+import Differentiator from "../components/Differentiator";
+import Features from "../components/Features";
+import FinancialIntelligence from "../components/FinancialIntelligence";
+import Footer from "../components/Footer";
+import Hero from "../components/Hero";
+import Intelligence from "../components/Intelligence";
+import Navbar from "../components/Navbar";
+import Problem from "../components/Problem";
+import Reports from "../components/Reports";
+import SMESection from "../components/SMESection";
+import Workflow from "../components/Workflow";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-white">
+      <Navbar />
+      <main>
+        <Hero />
+        <Problem />
+        <Features />
+        <Differentiator />
+        <Intelligence />
+        <Reports />
+        <FinancialIntelligence />
+        <Workflow />
+        <SMESection />
+        <Benefits />
+        <CTA />
+      </main>
+      <Footer />
+    </div>
+  );
+}

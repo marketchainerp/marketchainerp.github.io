@@ -1,3 +1,5 @@
+"use client";
+
 import { TrendingUp, TrendingDown, Minus, ChevronRight } from "lucide-react";
 import { useInView } from "../hooks/useInView";
 import CountUp from "./CountUp";
