@@ -9,6 +9,7 @@ import {
   type SignupProvider,
 } from "../../services/onboarding-api";
 import { useOnboardingCredentials } from "./OnboardingCredentialsProvider";
+import { saveOnboardingState } from "./useOnboardingState";
 
 const socialProviders = [
   {
@@ -34,7 +35,7 @@ const socialProviders = [
 
 const showSocialSignup = false;
 
-export default function SignupForm() {
+export default function SignupForm({ demoIntent = false }: { demoIntent?: boolean }) {
   const router = useRouter();
   const { credentials, setCredentials } = useOnboardingCredentials();
   const [email, setEmail] = useState(credentials?.email ?? "");
@@ -70,6 +71,7 @@ export default function SignupForm() {
 
     setError("");
     setCredentials({ email: normalizedEmail, password });
+    if (demoIntent) saveOnboardingState({ startingExperience: "DEMO" });
     router.push("/onboarding/business");
   }
 

@@ -47,9 +47,17 @@ export default function Hero() {
                 Start free
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
+              <Link
+                href="/signup?experience=DEMO"
+                className="rounded-full border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                Try a demo
+              </Link>
+            </div>
+            <div className="mt-4">
               <a
                 href="#workflow"
-                className="flex items-center gap-2 text-[15px] font-medium text-white/85 transition-colors hover:text-white"
+                className="inline-flex items-center gap-2 text-[14px] font-medium text-white/85 transition-colors hover:text-white"
               >
                 <PlayCircle className="h-5 w-5" />
                 See how it works

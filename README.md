@@ -54,6 +54,7 @@ tailwind.config.js           design tokens (navy / teal / signal colors)
 - `/onboarding/business-type`
 - `/onboarding/experience`
 - `/onboarding/demo-preview`
+- `/request-demo` (guided demo request)
 
 The onboarding UI stores only non-sensitive setup choices in session storage.
 Email and password stay in memory across the onboarding pages; a refresh requires
@@ -66,6 +67,11 @@ Set these when the backend contracts are available:
 ```bash
 NEXT_PUBLIC_MARKETCHAIN_API_URL=http://127.0.0.1:8080/g8w4y-32as9v
 NEXT_PUBLIC_MARKETCHAIN_APP_URL=
+MARKETCHAIN_DEMO_REQUEST_URL=
+MARKETCHAIN_MESSENGER_URL=
+MARKETCHAIN_TELEGRAM_URL=
+MARKETCHAIN_WHATSAPP_URL=
+MARKETCHAIN_CONTACT_EMAIL=
 ```
 
 Current adapter calls:
@@ -81,6 +87,18 @@ USD and English as initial technical defaults and derives a unique store name
 from the business name. The backend currently returns auth tokens in JSON;
 cross-app session handoff still needs a backend/App contract. After registration,
 the landing page links to the App for sign-in.
+
+The guided demo form sends `POST /api/demo-request` to this Next.js app. That
+route forwards `{ name, email, businessName, message }` as JSON to the
+server-only `MARKETCHAIN_DEMO_REQUEST_URL`. Configure it with the real request
+receiver before accepting guided-demo requests. If it is unset, the form shows
+an unavailable message and never claims that a request was sent.
+
+Messenger, Telegram, and WhatsApp display as non-clickable "Coming soon" cards
+until their real business links are configured. Use the business's full
+`https://m.me/...`, `https://t.me/...`, and `https://wa.me/...` links. The email
+option appears only when an address is configured. Contact links open the
+external channel; they do not submit the form or show a sent confirmation.
 
 ## Design notes
 

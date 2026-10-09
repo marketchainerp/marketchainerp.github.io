@@ -11,6 +11,17 @@ export const initialOnboardingState: LandingOnboardingState = {
   startingExperience: null,
 };
 
+export function saveOnboardingState(updates: Partial<LandingOnboardingState>) {
+  let current = initialOnboardingState;
+  try {
+    const stored = window.sessionStorage.getItem(storageKey);
+    if (stored) current = { ...current, ...JSON.parse(stored) };
+  } catch {
+    // A damaged saved draft should not prevent a new onboarding attempt.
+  }
+  window.sessionStorage.setItem(storageKey, JSON.stringify({ ...current, ...updates }));
+}
+
 export function useOnboardingState() {
   const [state, setState] = useState<LandingOnboardingState>(initialOnboardingState);
   const [loaded, setLoaded] = useState(false);

@@ -81,10 +81,7 @@ export default function BusinessTypeSelector({
               aria-pressed={selected}
               onClick={() => {
                 setError("");
-                updateState({
-                  businessType: type.code,
-                  startingExperience: state.businessType === type.code ? state.startingExperience : null,
-                });
+                updateState({ businessType: type.code });
               }}
               className={`min-h-[148px] rounded-xl border p-4 text-left transition-colors ${
                 selected

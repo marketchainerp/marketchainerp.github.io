@@ -25,13 +25,19 @@ export default function CTA() {
             Start free
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
-          <a
-            href="#product"
+          <Link
+            href="/request-demo"
             className="rounded-full border border-white/15 px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-white/5"
           >
-            Explore MarketChain
-          </a>
+            Request a guided demo
+          </Link>
         </div>
+        <a
+          href="#product"
+          className="mt-5 inline-block text-[14px] font-medium text-ink-300 transition-colors hover:text-white"
+        >
+          Explore MarketChain
+        </a>
       </div>
     </section>
   );

@@ -118,11 +118,16 @@ export default function DashboardPreview() {
   const previousRevenue = Math.round(revenuePerChartPoint * previous);
   const latestGoal = monthlySalesTargets[monthlySalesTargets.length - 1];
   const goalMet = revenue >= latestGoal;
-  const goalDifference = Math.abs(revenue - latestGoal);
   const grossProfit = Math.round(revenue * scenario.grossMargin);
   const previousGrossProfit = Math.round(previousRevenue * scenario.grossMargin);
   const netProfit = grossProfit - scenario.operatingExpenses;
   const previousNetProfit = previousGrossProfit - scenario.previousOperatingExpenses;
+  const businessHealth =
+    netProfit <= 0 || revenue < latestGoal * 0.85
+      ? "At risk"
+      : goalMet && scenario.agedProducts < 10 && scenario.purchaseGap <= 10
+        ? "Healthy"
+        : "Needs attention";
   const kpis = [
     { label: "Total sales", value: revenue, previous: previousRevenue, favorableWhen: "up" },
     { label: "Gross profit", value: grossProfit, previous: previousGrossProfit, favorableWhen: "up" },
@@ -215,18 +220,26 @@ export default function DashboardPreview() {
               </span>
             </div>
             <RevenueChart animate={inView} points={chartPoints} />
-            <p className="mt-3 text-[11.5px] leading-relaxed text-ink-700">
-              Latest month: <strong>${revenue.toLocaleString("en-US")} in sales</strong> toward a
-              {" "}<strong>${latestGoal.toLocaleString("en-US")} goal</strong>.
-              {" "}{goalMet ? `$${goalDifference.toLocaleString("en-US")} above goal.` : `$${goalDifference.toLocaleString("en-US")} below goal.`}
-            </p>
           </div>
 
           {/* Business insights */}
           <div className="rounded-xl border border-surface-line p-4">
-            <p className="text-[13px] font-semibold text-navy-950">
-              Business insights
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[13px] font-semibold text-navy-950">
+                Business insights
+              </p>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${
+                  businessHealth === "Healthy"
+                    ? "bg-signal-positiveSoft text-signal-positive"
+                    : businessHealth === "At risk"
+                      ? "bg-signal-riskSoft text-signal-risk"
+                      : "bg-signal-warningSoft text-signal-warning"
+                }`}
+              >
+                {businessHealth}
+              </span>
+            </div>
             <div className="mt-3 space-y-2.5">
               {insights.map((insight) => (
                 <div key={insight.text} className="flex items-start gap-2.5">
