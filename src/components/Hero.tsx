@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import DashboardPreview from "./DashboardPreview";
 
@@ -25,7 +26,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
           <div className="flex flex-col justify-center">
             <p className="text-[13.5px] font-medium text-teal-300">
-              ERP &amp; business intelligence for growing businesses
+              ERP &amp; Business Intelligence for Growing Businesses
             </p>
 
             <h1 className="mt-5 font-display text-[42px] font-bold leading-[1.08] tracking-tight text-white sm:text-[52px] lg:text-[56px]">
@@ -39,13 +40,13 @@ export default function Hero() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <a
-                href="#start"
+              <Link
+                href="/signup"
                 className="group flex items-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-[15px] font-semibold text-navy-950 transition-colors hover:bg-teal-400"
               >
                 Start free
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
               <a
                 href="#workflow"
                 className="flex items-center gap-2 text-[15px] font-medium text-white/85 transition-colors hover:text-white"

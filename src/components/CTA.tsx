@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 export default function CTA() {
@@ -17,13 +18,13 @@ export default function CTA() {
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#start"
+          <Link
+            href="/signup"
             className="group flex items-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-[15px] font-semibold text-navy-950 transition-colors hover:bg-teal-400"
           >
             Start free
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
           <a
             href="#product"
             className="rounded-full border border-white/15 px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-white/5"

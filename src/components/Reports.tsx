@@ -3,31 +3,31 @@ import { ArrowUpRight } from "lucide-react";
 const reports = [
   {
     question: "Are my sales performing?",
-    report: "Financial & sales reports",
+    report: "Financial & Sales Reports",
   },
   {
     question: "Am I purchasing too much?",
-    report: "Purchase vs sales",
+    report: "Purchase vs Sales",
   },
   {
     question: "Which products are sitting too long?",
-    report: "Stock age",
+    report: "Stock Age",
   },
   {
     question: "Where is my inventory at risk?",
-    report: "Overstock risk",
+    report: "Overstock Risk",
   },
   {
     question: "Are my suppliers increasing prices?",
-    report: "Purchase price increase",
+    report: "Purchase Price Increase",
   },
   {
     question: "When should I reorder?",
-    report: "Reorder recommendation",
+    report: "Reorder Recommendation",
   },
   {
     question: "Can my business sustain its current operation?",
-    report: "Financial intelligence",
+    report: "Financial Intelligence",
   },
 ];
 

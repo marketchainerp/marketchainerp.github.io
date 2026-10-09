@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import ThemeScript from "../components/ThemeScript";
+import { OnboardingCredentialsProvider } from "../components/onboarding/OnboardingCredentialsProvider";
 import "../index.css";
 
 export const metadata: Metadata = {
   title: "MarketChain ERP",
   description:
-    "ERP and business intelligence for growing businesses.",
+    "ERP and Business Intelligence for Growing Businesses.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeScript />
+        <OnboardingCredentialsProvider>{children}</OnboardingCredentialsProvider>
+      </body>
     </html>
   );
 }

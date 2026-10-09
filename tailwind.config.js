@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: "class",
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
@@ -9,36 +10,36 @@ export default {
       },
       colors: {
         navy: {
-          950: "#080E1A",
-          900: "#0E1A2E",
-          800: "#152944",
-          700: "#1D3A5F",
-          600: "#28517F",
+          950: "rgb(var(--color-navy-950) / <alpha-value>)",
+          900: "rgb(var(--color-navy-900) / <alpha-value>)",
+          800: "rgb(var(--color-navy-800) / <alpha-value>)",
+          700: "rgb(var(--color-navy-700) / <alpha-value>)",
+          600: "rgb(var(--color-navy-600) / <alpha-value>)",
         },
         teal: {
-          500: "#0EA5A0",
-          400: "#2FC6BE",
-          300: "#7EDDD6",
-          100: "#E3F7F5",
+          500: "rgb(var(--color-teal-500) / <alpha-value>)",
+          400: "rgb(var(--color-teal-400) / <alpha-value>)",
+          300: "rgb(var(--color-teal-300) / <alpha-value>)",
+          100: "rgb(var(--color-teal-100) / <alpha-value>)",
         },
         signal: {
-          positive: "#1A9E6B",
-          positiveSoft: "#E4F5EC",
-          warning: "#C8790A",
-          warningSoft: "#FBEEDD",
-          risk: "#C23B34",
-          riskSoft: "#FBEAE8",
+          positive: "rgb(var(--color-signal-positive) / <alpha-value>)",
+          positiveSoft: "rgb(var(--color-signal-positive-soft) / <alpha-value>)",
+          warning: "rgb(var(--color-signal-warning) / <alpha-value>)",
+          warningSoft: "rgb(var(--color-signal-warning-soft) / <alpha-value>)",
+          risk: "rgb(var(--color-signal-risk) / <alpha-value>)",
+          riskSoft: "rgb(var(--color-signal-risk-soft) / <alpha-value>)",
         },
         ink: {
-          900: "#0B1220",
-          700: "#2C3646",
-          500: "#5B667A",
-          300: "#9AA5B6",
+          900: "rgb(var(--color-ink-900) / <alpha-value>)",
+          700: "rgb(var(--color-ink-700) / <alpha-value>)",
+          500: "rgb(var(--color-ink-500) / <alpha-value>)",
+          300: "rgb(var(--color-ink-300) / <alpha-value>)",
         },
         surface: {
-          DEFAULT: "#FFFFFF",
-          soft: "#F6F8FA",
-          line: "#E3E8EF",
+          DEFAULT: "rgb(var(--color-surface) / <alpha-value>)",
+          soft: "rgb(var(--color-surface-soft) / <alpha-value>)",
+          line: "rgb(var(--color-surface-line) / <alpha-value>)",
         },
       },
       boxShadow: {

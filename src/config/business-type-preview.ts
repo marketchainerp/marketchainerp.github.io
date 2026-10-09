@@ -1,0 +1,100 @@
+import type { BusinessTypeCode, DemoPreviewConfig } from "../types/onboarding";
+
+const commonFeatures = [
+  "Products and Categories",
+  "Inventory",
+  "Suppliers",
+  "Purchase History",
+  "Sales History",
+  "Business Reports",
+];
+
+export const demoPreviewByBusinessType: Partial<Record<BusinessTypeCode, DemoPreviewConfig>> = {
+  RETAIL: {
+    title: "Explore a Retail Demo",
+    description: "See how MarketChain works with realistic mini mart operations.",
+    createLabel: "Create Retail Demo",
+    products: ["Bottled Water", "Instant Noodles", "Laundry Detergent", "Cooking Oil", "Rice 5kg", "Phone Top-Up Card"],
+    features: commonFeatures,
+    demoSupported: true,
+  },
+  CAFE: {
+    title: "Explore a Cafe Demo",
+    description: "See how MarketChain works with a realistic sample cafe.",
+    createLabel: "Create Cafe Demo",
+    products: ["Americano", "Iced Latte", "Cappuccino", "Matcha Latte", "Croissant", "Bottled Water"],
+    ingredients: ["Coffee Beans", "Fresh Milk", "Matcha Powder", "Vanilla Syrup"],
+    features: ["Products and Categories", "Ingredients and Recipes", "Inventory", "Suppliers", "Purchase History", "Sales History", "Business Reports"],
+    demoSupported: true,
+  },
+  RESTAURANT: {
+    title: "Explore a Restaurant Demo",
+    description: "Preview menu, ingredient, sales, and purchase workflows for a restaurant.",
+    createLabel: "Create Restaurant Demo",
+    products: ["Chicken Rice", "Beef Lok Lak", "Fried Noodles", "Fresh Spring Rolls", "Lime Soda", "Family Set"],
+    ingredients: ["Chicken", "Rice", "Beef", "Noodles", "Cooking Oil", "Fresh Herbs"],
+    features: ["Products and Categories", "Ingredients and Recipes", "Inventory", "Suppliers", "Purchase History", "Sales History", "Business Reports"],
+    demoSupported: true,
+  },
+  BAKERY: {
+    title: "Explore a Bakery Demo",
+    description: "Preview baked goods, ingredients, recipes, and daily sales reporting.",
+    createLabel: "Create Bakery Demo",
+    products: ["Baguette", "Chocolate Muffin", "Butter Croissant", "Birthday Cake", "Banana Bread", "Iced Coffee"],
+    ingredients: ["Flour", "Butter", "Sugar", "Yeast", "Chocolate", "Eggs"],
+    features: ["Products and Categories", "Ingredients and Recipes", "Inventory", "Suppliers", "Purchase History", "Sales History", "Business Reports"],
+    demoSupported: true,
+  },
+  FASHION: {
+    title: "Explore a Fashion Demo",
+    description: "Preview size, style, stock movement, and seasonal sales workflows.",
+    createLabel: "Create Fashion Demo",
+    products: ["Cotton T-Shirt", "Slim Jeans", "Summer Dress", "Canvas Tote", "Sneakers", "Baseball Cap"],
+    features: commonFeatures,
+    demoSupported: true,
+  },
+  WHOLESALE: {
+    title: "Explore a Wholesale Demo",
+    description: "Preview bulk inventory, customer orders, supplier purchases, and margins.",
+    createLabel: "Create Wholesale Demo",
+    products: ["Rice Sack 25kg", "Cooking Oil Carton", "Canned Fish Case", "Soap Carton", "Beverage Crate", "Snack Box"],
+    features: commonFeatures,
+    demoSupported: true,
+  },
+  MANUFACTURING: {
+    title: "Explore a Manufacturing Demo",
+    description: "Preview raw materials, finished goods, purchasing, and production costs.",
+    createLabel: "Create Manufacturing Demo",
+    products: ["Finished Chair", "Table Frame", "Wood Panel", "Packaging Box", "Metal Bracket", "Assembly Kit"],
+    ingredients: ["Timber", "Screws", "Varnish", "Fabric", "Foam"],
+    features: ["Products and Categories", "Raw Materials", "Inventory", "Suppliers", "Purchase History", "Sales History", "Business Reports"],
+    demoSupported: true,
+  },
+  SERVICES: {
+    title: "Explore a Services Demo",
+    description: "Preview service packages, customer billing, expenses, and reports.",
+    createLabel: "Create Services Demo",
+    products: ["Basic Service Package", "Monthly Retainer", "Installation Visit", "Priority Support", "Consulting Hour", "Maintenance Plan"],
+    features: ["Services and Categories", "Customers", "Expenses", "Suppliers", "Sales History", "Business Reports"],
+    demoSupported: true,
+  },
+  OTHER: {
+    title: "Demo Not Yet Available",
+    description: "A flexible demo for other business types needs backend support before it can be created.",
+    createLabel: "Create Demo",
+    products: [],
+    features: commonFeatures,
+    demoSupported: false,
+    unavailableMessage: "Choose a closer business type for demo data, or start fresh with a flexible workspace.",
+  },
+};
+
+export const unavailableDemoPreview: DemoPreviewConfig = {
+  title: "Demo Not Yet Available",
+  description: "A tailored demo for this business type needs backend support before it can be created.",
+  createLabel: "Create Demo",
+  products: [],
+  features: commonFeatures,
+  demoSupported: false,
+  unavailableMessage: "Start fresh with this business type, or choose another type to explore a demo.",
+};

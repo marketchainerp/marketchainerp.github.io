@@ -405,17 +405,11 @@ Conceptual endpoints:
 
 ```http
 GET /onboarding/business-types
-
 GET /onboarding/business-types/:businessType/preset
-
 POST /onboarding/start
-
 POST /onboarding/starting-experience
-
 POST /onboarding/demo
-
 GET /onboarding/demo/:workspaceId/status
-
 GET /onboarding/status
 ```
 

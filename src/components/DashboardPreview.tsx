@@ -1,41 +1,142 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { TrendingUp, TrendingDown, Minus, ChevronRight } from "lucide-react";
 import { useInView } from "../hooks/useInView";
 import CountUp from "./CountUp";
 
-const kpis = [
-  { label: "Revenue", value: 128450, change: "+12.4%", trend: "up" as const, prefix: "$" },
-  { label: "Gross profit", value: 38920, change: "+8.7%", trend: "up" as const, prefix: "$" },
-  { label: "Inventory value", value: 64280, change: "+5.2%", trend: "up" as const, prefix: "$" },
-  { label: "Cash position", value: 42650, change: "Stable", trend: "flat" as const, prefix: "$" },
-];
+type InventoryStatus = "Healthy" | "Slow moving" | "Overstock risk";
+type PreviewScenario = {
+  points: number[];
+  grossMargin: number;
+  operatingExpenses: number;
+  previousOperatingExpenses: number;
+  purchaseGap: number;
+  agedProducts: number;
+  featuredGrowth: number;
+  inventory: { product: string; stock: number; coverageDays: number }[];
+};
 
-const insights = [
+// Each rotation is one complete, illustrative dashboard snapshot.
+const scenarios: PreviewScenario[] = [
   {
-    tone: "warning" as const,
-    text: "Purchase activity is 18% higher than sales activity this month.",
+    points: [18, 24, 21, 30, 27, 38, 35, 42],
+    grossMargin: 0.303,
+    operatingExpenses: 24480,
+    previousOperatingExpenses: 23100,
+    purchaseGap: 18,
+    agedProducts: 12,
+    featuredGrowth: 24,
+    inventory: [
+      { product: "Bottled Water 500ml", stock: 1240, coverageDays: 18 },
+      { product: "Cooking Oil 1L", stock: 860, coverageDays: 74 },
+      { product: "Rice 5kg", stock: 320, coverageDays: 96 },
+    ],
   },
   {
-    tone: "risk" as const,
-    text: "12 products have inventory coverage above 90 days.",
+    points: [20, 23, 27, 25, 32, 37, 41, 47],
+    grossMargin: 0.319,
+    operatingExpenses: 26920,
+    previousOperatingExpenses: 25500,
+    purchaseGap: 8,
+    agedProducts: 9,
+    featuredGrowth: 31,
+    inventory: [
+      { product: "Bottled Water 500ml", stock: 980, coverageDays: 15 },
+      { product: "Cooking Oil 1L", stock: 720, coverageDays: 62 },
+      { product: "Rice 5kg", stock: 280, coverageDays: 91 },
+    ],
   },
   {
-    tone: "positive" as const,
-    text: "Coffee 500g is selling 24% faster than last month.",
+    points: [29, 32, 35, 38, 34, 39, 36, 33],
+    grossMargin: 0.287,
+    operatingExpenses: 25840,
+    previousOperatingExpenses: 25100,
+    purchaseGap: 22,
+    agedProducts: 15,
+    featuredGrowth: -8,
+    inventory: [
+      { product: "Bottled Water 500ml", stock: 1380, coverageDays: 27 },
+      { product: "Cooking Oil 1L", stock: 940, coverageDays: 82 },
+      { product: "Rice 5kg", stock: 410, coverageDays: 105 },
+    ],
+  },
+  {
+    points: [22, 25, 28, 31, 36, 34, 40, 44],
+    grossMargin: 0.311,
+    operatingExpenses: 26420,
+    previousOperatingExpenses: 27000,
+    purchaseGap: 11,
+    agedProducts: 10,
+    featuredGrowth: 19,
+    inventory: [
+      { product: "Bottled Water 500ml", stock: 1100, coverageDays: 20 },
+      { product: "Cooking Oil 1L", stock: 790, coverageDays: 68 },
+      { product: "Rice 5kg", stock: 300, coverageDays: 94 },
+    ],
   },
 ];
 
-const inventory = [
-  { product: "Coffee 500g", stock: "1,240", age: "18 days", status: "Healthy" as const },
-  { product: "Milk 1L", stock: "860", age: "74 days", status: "Slow moving" as const },
-  { product: "Sugar 1kg", stock: "320", age: "96 days", status: "Overstock risk" as const },
-];
+const monthLabels = ["May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const revenuePerChartPoint = 128450 / 42;
+const monthlySalesTargets = [65000, 72000, 80000, 90000, 100000, 112000, 124000, 135000];
 
-const chartPoints = [18, 24, 21, 30, 27, 38];
+function changeFrom(current: number, previous: number) {
+  return Math.round(((current - previous) / previous) * 100);
+}
+
+function changeLabel(change: number) {
+  return change === 0 ? "Stable" : `${change > 0 ? "+" : ""}${change}%`;
+}
+
+function inventoryStatus(coverageDays: number): InventoryStatus {
+  return coverageDays >= 90 ? "Overstock risk" : coverageDays >= 60 ? "Slow moving" : "Healthy";
+}
 
 export default function DashboardPreview() {
   const { ref, inView } = useInView<HTMLDivElement>(0.4);
+  const [scenarioIndex, setScenarioIndex] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+
+    const timer = window.setInterval(() => {
+      setScenarioIndex((index) => {
+        const offset = 1 + Math.floor(Math.random() * (scenarios.length - 1));
+        return (index + offset) % scenarios.length;
+      });
+    }, 12000);
+
+    return () => window.clearInterval(timer);
+  }, [inView]);
+
+  const scenario = scenarios[scenarioIndex];
+  const chartPoints = scenario.points;
+  const last = chartPoints[chartPoints.length - 1];
+  const previous = chartPoints[chartPoints.length - 2];
+  const revenue = Math.round(revenuePerChartPoint * last);
+  const previousRevenue = Math.round(revenuePerChartPoint * previous);
+  const latestGoal = monthlySalesTargets[monthlySalesTargets.length - 1];
+  const goalMet = revenue >= latestGoal;
+  const goalDifference = Math.abs(revenue - latestGoal);
+  const grossProfit = Math.round(revenue * scenario.grossMargin);
+  const previousGrossProfit = Math.round(previousRevenue * scenario.grossMargin);
+  const netProfit = grossProfit - scenario.operatingExpenses;
+  const previousNetProfit = previousGrossProfit - scenario.previousOperatingExpenses;
+  const kpis = [
+    { label: "Total sales", value: revenue, previous: previousRevenue, favorableWhen: "up" },
+    { label: "Gross profit", value: grossProfit, previous: previousGrossProfit, favorableWhen: "up" },
+    { label: "Operating expenses", value: scenario.operatingExpenses, previous: scenario.previousOperatingExpenses, favorableWhen: "down" },
+    { label: "Net profit", value: netProfit, previous: previousNetProfit, favorableWhen: "up" },
+  ];
+  const insights = [
+    { tone: "warning" as const, text: `Purchase activity is ${scenario.purchaseGap}% higher than sales activity this month.` },
+    { tone: "risk" as const, text: `${scenario.agedProducts} products have inventory coverage above 90 days.` },
+    {
+      tone: scenario.featuredGrowth >= 0 ? "positive" as const : "warning" as const,
+      text: `Bottled Water 500ml is selling ${Math.abs(scenario.featuredGrowth)}% ${scenario.featuredGrowth >= 0 ? "faster" : "slower"} than last month.`,
+    },
+  ];
 
   return (
     <div ref={ref} className="animate-rise" style={{ animationDelay: "120ms" }}>
@@ -48,54 +149,77 @@ export default function DashboardPreview() {
             <span className="h-2.5 w-2.5 rounded-full bg-[#59B37D]" />
           </div>
           <span className="text-[12.5px] font-medium text-ink-500">
-            Overview · Last 30 days
+            Overview · Sample business data
           </span>
         </div>
 
         <div className="space-y-5 p-5">
           {/* KPI grid */}
           <div className="grid grid-cols-2 gap-3">
-            {kpis.map((kpi, i) => (
-              <div
-                key={kpi.label}
-                className="rounded-xl border border-surface-line bg-surface-soft/60 p-3.5"
-              >
-                <p className="text-[11.5px] font-medium text-ink-500">
-                  {kpi.label}
-                </p>
-                <p className="mt-1.5 font-display text-[19px] font-bold text-navy-950">
-                  <CountUp
-                    value={kpi.value}
-                    prefix={kpi.prefix}
-                    start={inView}
-                    duration={1100 + i * 120}
-                  />
-                </p>
+            {kpis.map((kpi, i) => {
+              const change = changeFrom(kpi.value, kpi.previous);
+              const favorable = change !== 0 && (kpi.favorableWhen === "up" ? change > 0 : change < 0);
+              return (
                 <div
-                  className={`mt-1 flex items-center gap-1 text-[11.5px] font-medium ${
-                    kpi.trend === "up" ? "text-signal-positive" : "text-ink-500"
-                  }`}
+                  key={kpi.label}
+                  className="rounded-xl border border-surface-line bg-surface-soft/60 p-3.5"
                 >
-                  {kpi.trend === "up" ? (
-                    <TrendingUp className="h-3 w-3" />
-                  ) : (
-                    <Minus className="h-3 w-3" />
-                  )}
-                  {kpi.change}
+                  <p className="text-[11.5px] font-medium text-ink-500">
+                    {kpi.label}
+                  </p>
+                  <p className="mt-1.5 font-display text-[19px] font-bold text-navy-950">
+                    <CountUp
+                      value={kpi.value}
+                      prefix="$"
+                      start={inView}
+                      duration={1100 + i * 120}
+                    />
+                  </p>
+                  <div
+                    className={`mt-1 flex items-center gap-1 text-[11.5px] font-medium ${
+                      favorable
+                        ? "text-signal-positive"
+                        : change !== 0
+                        ? "text-signal-risk"
+                        : "text-ink-500"
+                    }`}
+                  >
+                    {change > 0 ? (
+                      <TrendingUp className="h-3 w-3" />
+                    ) : change < 0 ? (
+                      <TrendingDown className="h-3 w-3" />
+                    ) : (
+                      <Minus className="h-3 w-3" />
+                    )}
+                    {changeLabel(change)}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Revenue chart */}
+          {/* Sales chart */}
           <div className="rounded-xl border border-surface-line p-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[13px] font-semibold text-navy-950">
-                Revenue overview
+                Sales compared with goal
               </p>
-              <span className="text-[11.5px] text-ink-500">6 months</span>
+              <span
+                className={`rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${
+                  goalMet
+                    ? "bg-signal-positiveSoft text-signal-positive"
+                    : "bg-signal-riskSoft text-signal-risk"
+                }`}
+              >
+                {goalMet ? "Goal met" : "Below goal"}
+              </span>
             </div>
-            <RevenueChart animate={inView} />
+            <RevenueChart animate={inView} points={chartPoints} />
+            <p className="mt-3 text-[11.5px] leading-relaxed text-ink-700">
+              Latest month: <strong>${revenue.toLocaleString("en-US")} in sales</strong> toward a
+              {" "}<strong>${latestGoal.toLocaleString("en-US")} goal</strong>.
+              {" "}{goalMet ? `$${goalDifference.toLocaleString("en-US")} above goal.` : `$${goalDifference.toLocaleString("en-US")} below goal.`}
+            </p>
           </div>
 
           {/* Business insights */}
@@ -136,20 +260,20 @@ export default function DashboardPreview() {
                   <tr className="text-ink-500">
                     <th className="pb-2 font-medium">Product</th>
                     <th className="pb-2 font-medium">Stock</th>
-                    <th className="pb-2 font-medium">Stock age</th>
+                    <th className="pb-2 font-medium">Stock coverage</th>
                     <th className="pb-2 font-medium">Status</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {inventory.map((row) => (
+                  {scenario.inventory.map((row) => (
                     <tr key={row.product} className="border-t border-surface-line">
                       <td className="py-2.5 font-medium text-navy-950">
                         {row.product}
                       </td>
-                      <td className="py-2.5 text-ink-700">{row.stock}</td>
-                      <td className="py-2.5 text-ink-700">{row.age}</td>
+                      <td className="py-2.5 text-ink-700">{row.stock.toLocaleString("en-US")}</td>
+                      <td className="py-2.5 text-ink-700">{row.coverageDays} days</td>
                       <td className="py-2.5">
-                        <StatusPill status={row.status} />
+                        <StatusPill status={inventoryStatus(row.coverageDays)} />
                       </td>
                     </tr>
                   ))}
@@ -166,7 +290,7 @@ export default function DashboardPreview() {
 function StatusPill({
   status,
 }: {
-  status: "Healthy" | "Slow moving" | "Overstock risk";
+  status: InventoryStatus;
 }) {
   const styles = {
     Healthy: "bg-signal-positiveSoft text-signal-positive",
@@ -183,16 +307,31 @@ function StatusPill({
   );
 }
 
-function RevenueChart({ animate }: { animate: boolean }) {
+function RevenueChart({
+  animate,
+  points,
+}: {
+  animate: boolean;
+  points: number[];
+}) {
   const width = 320;
   const height = 96;
-  const max = Math.max(...chartPoints);
-  const min = Math.min(...chartPoints);
-  const stepX = width / (chartPoints.length - 1);
+  // A fixed axis keeps revenue and each monthly target comparable as scenarios rotate.
+  const max = 55;
+  const min = 10;
+  const stepX = width / (points.length - 1);
+  const yFor = (value: number) => height - ((value - min) / (max - min)) * (height - 16) - 8;
+  const targetCoords = monthlySalesTargets.map((target, index) => [
+    index * stepX,
+    yFor(target / revenuePerChartPoint),
+  ]);
+  const targetPath = targetCoords
+    .map(([x, y], index) => `${index === 0 ? "M" : "L"} ${x} ${y}`)
+    .join(" ");
 
-  const coords = chartPoints.map((v, i) => {
+  const coords = points.map((v, i) => {
     const x = i * stepX;
-    const y = height - ((v - min) / (max - min || 1)) * (height - 16) - 8;
+    const y = yFor(v);
     return [x, y];
   });
 
@@ -203,31 +342,78 @@ function RevenueChart({ animate }: { animate: boolean }) {
   const areaPath = `${linePath} L ${width} ${height} L 0 ${height} Z`;
 
   return (
-    <svg
-      viewBox={`0 0 ${width} ${height}`}
-      className="mt-3 w-full"
-      preserveAspectRatio="none"
-    >
-      <defs>
-        <linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0EA5A0" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#0EA5A0" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={areaPath} fill="url(#revenueFill)" />
-      <path
-        d={linePath}
-        fill="none"
-        stroke="#0EA5A0"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={animate ? "animate-draw" : ""}
-        style={{ ["--line-length" as string]: 480 }}
-      />
-      {coords.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="2.5" fill="#0EA5A0" />
-      ))}
-    </svg>
+    <div className="mt-3">
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="w-full"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label="Sample monthly sales compared with changing monthly goals from May through December"
+      >
+        <defs>
+          <linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#0EA5A0" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#0EA5A0" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d={areaPath}
+          fill="url(#revenueFill)"
+          className="transition-all duration-700 ease-out"
+        />
+        <path
+          d={targetPath}
+          fill="none"
+          stroke="#C88C22"
+          strokeWidth="1.5"
+          strokeDasharray="5 4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {targetCoords.map(([x, y], index) => (
+          <circle key={monthLabels[index]} cx={x} cy={y} r="2.5" fill="#C88C22">
+            <title>{`${monthLabels[index]} sales goal: $${monthlySalesTargets[index].toLocaleString("en-US")}`}</title>
+          </circle>
+        ))}
+        <path
+          d={linePath}
+          fill="none"
+          stroke="#0EA5A0"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`transition-all duration-700 ease-out ${
+            animate ? "animate-draw" : ""
+          }`}
+          style={{ ["--line-length" as string]: 480 }}
+        />
+        {coords.map(([x, y], i) => (
+          <circle
+            key={i}
+            cx={x}
+            cy={y}
+            r="2.5"
+            fill="#0EA5A0"
+            className="transition-all duration-700 ease-out"
+          >
+            <title>{`${monthLabels[i]} sales: $${Math.round(points[i] * revenuePerChartPoint).toLocaleString("en-US")}`}</title>
+          </circle>
+        ))}
+      </svg>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] font-medium text-ink-500">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-0.5 w-4 bg-teal-500" /> Sales made
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-4 border-t-2 border-dashed border-[#C88C22]" />
+          Monthly goal
+        </span>
+      </div>
+      <div className="mt-2 grid grid-cols-8 gap-1 text-center text-[10.5px] font-medium text-ink-500">
+        {monthLabels.map((label) => (
+          <span key={label}>{label}</span>
+        ))}
+      </div>
+    </div>
   );
 }

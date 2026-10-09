@@ -3,8 +3,64 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --color-navy-950: 8 14 26;
+    --color-navy-900: 14 26 46;
+    --color-navy-800: 21 41 68;
+    --color-navy-700: 29 58 95;
+    --color-navy-600: 40 81 127;
+    --color-teal-500: 14 165 160;
+    --color-teal-400: 47 198 190;
+    --color-teal-300: 126 221 214;
+    --color-teal-100: 227 247 245;
+    --color-signal-positive: 26 158 107;
+    --color-signal-positive-soft: 228 245 236;
+    --color-signal-warning: 200 121 10;
+    --color-signal-warning-soft: 251 238 221;
+    --color-signal-risk: 194 59 52;
+    --color-signal-risk-soft: 251 234 232;
+    --color-ink-900: 11 18 32;
+    --color-ink-700: 44 54 70;
+    --color-ink-500: 91 102 122;
+    --color-ink-300: 154 165 182;
+    --color-surface: 255 255 255;
+    --color-surface-soft: 246 248 250;
+    --color-surface-line: 227 232 239;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --color-navy-950: 245 248 252;
+    --color-navy-900: 226 233 242;
+    --color-navy-800: 197 208 223;
+    --color-navy-700: 154 170 191;
+    --color-navy-600: 126 148 176;
+    --color-teal-500: 47 198 190;
+    --color-teal-400: 126 221 214;
+    --color-teal-300: 14 165 160;
+    --color-teal-100: 18 51 56;
+    --color-signal-positive: 76 205 145;
+    --color-signal-positive-soft: 20 55 42;
+    --color-signal-warning: 241 177 73;
+    --color-signal-warning-soft: 67 47 20;
+    --color-signal-risk: 239 111 104;
+    --color-signal-risk-soft: 70 31 32;
+    --color-ink-900: 245 248 252;
+    --color-ink-700: 210 219 231;
+    --color-ink-500: 151 164 184;
+    --color-ink-300: 104 120 144;
+    --color-surface: 13 21 35;
+    --color-surface-soft: 8 14 26;
+    --color-surface-line: 38 52 75;
+  }
+
   html {
     scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: rgb(var(--color-surface));
   }
 
   ::selection {
@@ -21,6 +77,37 @@
 @layer utilities {
   .section-pad {
     @apply px-6 sm:px-8 lg:px-10;
+  }
+
+  .dark .bg-white {
+    background-color: rgb(var(--color-surface));
+  }
+
+  .dark .bg-navy-950 {
+    background-color: #080e1a;
+  }
+
+  .dark .bg-navy-900 {
+    background-color: #0e1a2e;
+  }
+
+  .dark .bg-navy-800 {
+    background-color: #152944;
+  }
+
+  .dark .from-navy-950 {
+    --tw-gradient-from: #080e1a var(--tw-gradient-from-position);
+    --tw-gradient-to: rgba(8, 14, 26, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+  }
+
+  .dark .via-navy-950 {
+    --tw-gradient-to: rgba(8, 14, 26, 0) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-from), #080e1a var(--tw-gradient-via-position), var(--tw-gradient-to);
+  }
+
+  .dark .to-navy-900 {
+    --tw-gradient-to: #0e1a2e var(--tw-gradient-to-position);
   }
 
   .grid-fade {

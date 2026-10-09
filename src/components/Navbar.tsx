@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { label: "Product", href: "#product" },
@@ -26,7 +28,7 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-md border-b border-surface-line"
+          ? "border-b border-surface-line bg-surface/90 backdrop-blur-md"
           : "bg-transparent border-b border-transparent"
       }`}
     >
@@ -53,19 +55,20 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#signin"
+          <ThemeToggle />
+          <Link
+            href="/signup"
             className="text-[14.5px] font-medium text-ink-700 transition-colors hover:text-navy-950"
           >
             Sign in
-          </a>
-          <a
-            href="#start"
+          </Link>
+          <Link
+            href="/signup"
             className="group flex items-center gap-1.5 rounded-full bg-navy-950 px-4 py-2 text-[14.5px] font-medium text-white transition-colors hover:bg-navy-800"
           >
             Start free
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          </Link>
         </div>
 
         <button
@@ -78,7 +81,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-surface-line bg-white px-6 py-4 md:hidden">
+        <div className="border-t border-surface-line bg-surface px-6 py-4 md:hidden">
           <div className="flex flex-col gap-4">
             {links.map((link) => (
               <a
@@ -91,15 +94,21 @@ export default function Navbar() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-3 border-t border-surface-line pt-4">
-              <a href="#signin" className="text-[15px] font-medium text-ink-700">
+              <div className="flex items-center justify-between">
+                <span className="text-[15px] font-medium text-ink-700">
+                  Theme
+                </span>
+                <ThemeToggle />
+              </div>
+              <Link href="/signup" className="text-[15px] font-medium text-ink-700">
                 Sign in
-              </a>
-              <a
-                href="#start"
+              </Link>
+              <Link
+                href="/signup"
                 className="rounded-full bg-navy-950 px-4 py-2.5 text-center text-[15px] font-medium text-white"
               >
                 Start free
-              </a>
+              </Link>
             </div>
           </div>
         </div>

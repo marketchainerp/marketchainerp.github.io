@@ -7,7 +7,7 @@ TypeScript, Tailwind CSS, and lucide-react icons.
 
 ```bash
 npm install
-npm run dev       # local dev server
+npm run dev       # local dev server at http://localhost:9090
 npm run build      # production build
 npm run start      # serve the production build
 ```
@@ -19,6 +19,8 @@ src/
   app/
     layout.tsx               root HTML shell + metadata
     page.tsx                 assembles all landing sections
+    signup/page.tsx           account registration entry
+    onboarding/*/page.tsx     business profile, type, experience, demo preview
   components/
     Navbar.tsx              sticky nav, mobile menu
     Hero.tsx                headline + CTA + dashboard preview
@@ -35,11 +37,50 @@ src/
     Benefits.tsx             Clarity / Intelligence / Control principles
     CTA.tsx                  closing call to action
     Footer.tsx
+  components/onboarding/     focused onboarding UI and navigation
+  config/                    business type and demo preview metadata
+  services/                  isolated onboarding API adapter
+  types/                     onboarding state and API types
   hooks/
     useInView.ts             single scroll-triggered reveal, used sparingly
   index.css                  Tailwind layers + custom keyframes
 tailwind.config.js           design tokens (navy / teal / signal colors)
 ```
+
+## Onboarding routes
+
+- `/signup`
+- `/onboarding/business`
+- `/onboarding/business-type`
+- `/onboarding/experience`
+- `/onboarding/demo-preview`
+
+The onboarding UI stores only non-sensitive setup choices in session storage.
+Email and password stay in memory across the onboarding pages; a refresh requires
+re-entering them. Passwords and tokens are never persisted in onboarding state.
+
+## Backend integration
+
+Set these when the backend contracts are available:
+
+```bash
+NEXT_PUBLIC_MARKETCHAIN_API_URL=http://127.0.0.1:8080/g8w4y-32as9v
+NEXT_PUBLIC_MARKETCHAIN_APP_URL=
+```
+
+Current adapter calls:
+
+- `GET /onboarding/business-types` (loaded on the server for the business type selector)
+- `POST /onboarding/register` (only after the user confirms Demo, Fresh, or Import)
+- `GET /auth/google/start?provider=google&callbackPath=/onboarding/business`
+- `GET /auth/facebook/start?provider=facebook&callbackPath=/onboarding/business`
+- `GET /auth/telegram/start?provider=telegram&callbackPath=/onboarding/business`
+
+Registration creates the Client and owner User together. The landing page uses
+USD and English as initial technical defaults and derives a unique store name
+from the business name. The backend currently returns auth tokens in JSON;
+cross-app session handoff still needs a backend/App contract. After registration,
+the landing page links to the App for sign-in.
 
 ## Design notes
 

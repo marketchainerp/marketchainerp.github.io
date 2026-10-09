@@ -46,7 +46,7 @@ function CardShell({
 function PurchaseVsSales() {
   return (
     <CardShell
-      title="Purchase vs sales"
+      title="Purchase vs Sales"
       insight="Purchasing activity is currently ahead of sales revenue. Review inventory buildup and purchasing activity."
     >
       <div className="space-y-3">
@@ -89,7 +89,7 @@ function BarRow({
 
 function OverstockRisk() {
   return (
-    <CardShell title="Overstock risk">
+    <CardShell title="Overstock Risk">
       <div className="flex items-center gap-6">
         <ArcGauge value={94} target={60} max={120} />
         <div className="space-y-2.5">
@@ -156,7 +156,7 @@ function ArcGauge({
 
 function StockAge() {
   return (
-    <CardShell title="Stock age">
+    <CardShell title="Stock Age">
       <div className="flex items-center justify-between">
         <div>
           <p className="text-[11.5px] text-ink-500">Product</p>
@@ -180,7 +180,7 @@ function StockAge() {
 
 function PriceIncrease() {
   return (
-    <CardShell title="Purchase price increase">
+    <CardShell title="Purchase Price Increase">
       <div className="flex items-end gap-5">
         <div>
           <p className="text-[11.5px] text-ink-500">Previous cost</p>
@@ -209,7 +209,7 @@ function ReorderRecommendation() {
     ["Supplier lead time", "7 days"],
   ];
   return (
-    <CardShell title="Reorder recommendation">
+    <CardShell title="Reorder Recommendation">
       <div className="space-y-2">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-center justify-between text-[12.5px]">
@@ -239,7 +239,7 @@ function SupplierIntelligence() {
     ["Purchase volume", "4,200 units / yr"],
   ];
   return (
-    <CardShell title="Supplier intelligence">
+    <CardShell title="Supplier Intelligence">
       <div className="space-y-2.5">
         {rows.map(([label, value]) => (
           <div
