@@ -42,6 +42,7 @@ export default function StartingExperienceSelector() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [completed, setCompleted] = useState(false);
+  const [accessToken, setAccessToken] = useState("");
   const submitting = useRef(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -82,6 +83,8 @@ export default function StartingExperienceSelector() {
         startingExperience: state.startingExperience,
       });
       if (!result.client?.id) throw new Error("Registration response was incomplete. Please check your account before retrying.");
+      if (!result.auth?.accessToken) throw new Error("Registration succeeded, but the sign-in token was missing. Please contact support before continuing.");
+      setAccessToken(result.auth.accessToken);
       clearCredentials();
       setCompleted(true);
     } catch (err) {
@@ -93,7 +96,12 @@ export default function StartingExperienceSelector() {
   }
 
   if (completed && state.startingExperience) {
-    return <RegistrationComplete experience={state.startingExperience} />;
+    return (
+      <RegistrationComplete
+        experience={state.startingExperience}
+        accessToken={state.startingExperience === "FRESH" ? accessToken : undefined}
+      />
+    );
   }
 
   return (

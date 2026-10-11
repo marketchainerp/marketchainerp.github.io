@@ -13,9 +13,10 @@ const links = [
   { label: "Pricing", href: "#pricing" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ onboarding = false }: { onboarding?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const navHref = (href: string) => onboarding ? `/${href}` : href;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -33,7 +34,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-content items-center justify-between section-pad py-4">
-        <a href="#top" className="flex items-baseline gap-2">
+        <a href={onboarding ? "/" : "#top"} className="flex items-baseline gap-2">
           <span className="font-display text-[19px] font-bold tracking-tight text-navy-950">
             MarketChain
           </span>
@@ -46,7 +47,7 @@ export default function Navbar() {
           {links.map((link) => (
             <a
               key={link.label}
-              href={link.href}
+              href={navHref(link.href)}
               className="text-[14.5px] font-medium text-ink-700 transition-colors hover:text-navy-950"
             >
               {link.label}
@@ -56,19 +57,30 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
-          <Link
-            href="/signup"
-            className="text-[14.5px] font-medium text-ink-700 transition-colors hover:text-navy-950"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/signup"
-            className="group flex items-center gap-1.5 rounded-full bg-navy-950 px-4 py-2 text-[14.5px] font-medium text-white transition-colors hover:bg-navy-800"
-          >
-            Start free
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          {onboarding ? (
+            <Link
+              href="/"
+              className="rounded-full border border-surface-line px-4 py-2 text-[14.5px] font-medium text-ink-700 transition-colors hover:bg-surface-soft"
+            >
+              Back to site
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/signup"
+                className="text-[14.5px] font-medium text-ink-700 transition-colors hover:text-navy-950"
+              >
+                Sign in
+              </Link>
+              <Link
+                href="/signup"
+                className="group flex items-center gap-1.5 rounded-full bg-navy-950 px-4 py-2 text-[14.5px] font-medium text-white transition-colors hover:bg-navy-800"
+              >
+                Start free
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -86,7 +98,7 @@ export default function Navbar() {
             {links.map((link) => (
               <a
                 key={link.label}
-                href={link.href}
+                href={navHref(link.href)}
                 onClick={() => setOpen(false)}
                 className="text-[15px] font-medium text-ink-700"
               >
@@ -100,15 +112,23 @@ export default function Navbar() {
                 </span>
                 <ThemeToggle />
               </div>
-              <Link href="/signup" className="text-[15px] font-medium text-ink-700">
-                Sign in
-              </Link>
-              <Link
-                href="/signup"
-                className="rounded-full bg-navy-950 px-4 py-2.5 text-center text-[15px] font-medium text-white"
-              >
-                Start free
-              </Link>
+              {onboarding ? (
+                <Link href="/" className="text-[15px] font-medium text-ink-700">
+                  Back to site
+                </Link>
+              ) : (
+                <>
+                  <Link href="/signup" className="text-[15px] font-medium text-ink-700">
+                    Sign in
+                  </Link>
+                  <Link
+                    href="/signup"
+                    className="rounded-full bg-navy-950 px-4 py-2.5 text-center text-[15px] font-medium text-white"
+                  >
+                    Start free
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
