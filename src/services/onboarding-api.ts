@@ -12,8 +12,19 @@ type ApiErrorBody = {
   error?: string;
 };
 
+/**
+ * Why a request failed when the backend gave no message of its own. The UI
+ * shows a translated message for these; backend messages are shown as sent.
+ */
+export type OnboardingApiErrorKind =
+  | "notConfigured"
+  | "requestFailed"
+  | "invalidBusinessTypes"
+  | "noBusinessTypes"
+  | "socialNotConfigured";
+
 export class OnboardingApiError extends Error {
-  constructor(message: string, public status?: number) {
+  constructor(message: string, public status?: number, public kind?: OnboardingApiErrorKind) {
     super(message);
     this.name = "OnboardingApiError";
   }
@@ -25,7 +36,9 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
     url = marketChainApiUrl(path);
   } catch {
     throw new OnboardingApiError(
-      "Onboarding API is not configured yet. Set NEXT_PUBLIC_MARKETCHAIN_API_URL."
+      "Onboarding API is not configured yet. Set NEXT_PUBLIC_MARKETCHAIN_API_URL.",
+      undefined,
+      "notConfigured"
     );
   }
 
@@ -46,9 +59,11 @@ async function request<T>(path: string, init: RequestInit): Promise<T> {
       body = {};
     }
 
+    const backendMessage = body.message || body.error;
     throw new OnboardingApiError(
-      body.message || body.error || "MarketChain onboarding request failed.",
-      response.status
+      backendMessage || "MarketChain onboarding request failed.",
+      response.status,
+      backendMessage ? undefined : "requestFailed"
     );
   }
 
@@ -94,7 +109,7 @@ export async function getBusinessTypes(): Promise<BusinessTypeOption[]> {
   });
 
   if (!Array.isArray(response)) {
-    throw new OnboardingApiError("Business types response was invalid.");
+    throw new OnboardingApiError("Business types response was invalid.", undefined, "invalidBusinessTypes");
   }
 
   const options = response.flatMap((item): BusinessTypeOption[] => {
@@ -118,7 +133,7 @@ export async function getBusinessTypes(): Promise<BusinessTypeOption[]> {
   });
 
   if (options.length === 0) {
-    throw new OnboardingApiError("No supported business types are available right now.");
+    throw new OnboardingApiError("No supported business types are available right now.", undefined, "noBusinessTypes");
   }
 
   return options;
@@ -135,8 +150,20 @@ export function getSocialSignupUrl(provider: SignupProvider) {
     return `${marketChainApiUrl(`/auth/${provider}/start`)}?${params.toString()}`;
   } catch {
     throw new OnboardingApiError(
-      "Social signup is not configured yet. Set NEXT_PUBLIC_MARKETCHAIN_API_URL."
+      "Social signup is not configured yet. Set NEXT_PUBLIC_MARKETCHAIN_API_URL.",
+      undefined,
+      "socialNotConfigured"
     );
   }
 }
 
+
+/** User-facing text for an error: translated for known kinds, otherwise the error's own message. */
+export function onboardingErrorMessage(
+  error: unknown,
+  messages: Record<OnboardingApiErrorKind, string>,
+  fallback: string
+): string {
+  if (error instanceof OnboardingApiError && error.kind) return messages[error.kind];
+  return error instanceof Error && error.message ? error.message : fallback;
+}

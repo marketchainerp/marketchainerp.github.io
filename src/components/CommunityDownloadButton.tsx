@@ -4,23 +4,27 @@ import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
 import { downloadFor } from "../config/downloads";
 import { usePlatform } from "../hooks/usePlatform";
+import { localeHref } from "../i18n/config";
+import type { Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
+import { fmt } from "../i18n/format";
 
 /**
  * Primary "Free Community Edition" button.
  * Links straight to the installer for the visitor's OS when one is published,
  * otherwise to /download (other platforms, coming-soon sign-up).
  */
-export default function CommunityDownloadButton() {
+export default function CommunityDownloadButton({ locale = "en" }: { locale?: Locale }) {
   const platform = usePlatform();
   const download = platform ? downloadFor(platform) : null;
+  const t = getDictionary(locale).downloadButton;
 
-  let detail = "Windows · macOS · Linux";
+  let detail = t.allPlatforms;
   if (download) {
-    detail = download.url
-      ? `For ${download.name} · ${download.fileType}`
-      : `${download.name} ${download.fileType} · coming soon`;
+    const values = { name: download.name, fileType: download.fileType };
+    detail = download.url ? fmt(t.forPlatform, values) : fmt(t.comingSoon, values);
   } else if (platform === "MOBILE") {
-    detail = "Desktop app · open on your computer";
+    detail = t.mobile;
   }
 
   const className =
@@ -31,7 +35,7 @@ export default function CommunityDownloadButton() {
         <Download className="h-5 w-5 shrink-0" aria-hidden="true" />
       ) : null}
       <span className="flex flex-col text-left leading-tight">
-        <span className="text-[15px] font-semibold">Free Community Edition</span>
+        <span className="text-[15px] font-semibold">{t.title}</span>
         <span className="text-[12px] font-medium text-white/80" aria-live="polite">
           {detail}
         </span>
@@ -48,7 +52,11 @@ export default function CommunityDownloadButton() {
         href={download.url}
         download
         rel="noopener"
-        aria-label={`Download MarketChain Community Edition for ${download.name} (${download.fileDescription}, ${download.fileType})`}
+        aria-label={fmt(t.ariaLabel, {
+          name: download.name,
+          description: download.fileDescription,
+          fileType: download.fileType,
+        })}
         className={className}
       >
         {content}
@@ -57,7 +65,7 @@ export default function CommunityDownloadButton() {
   }
 
   return (
-    <Link href="/download" className={className}>
+    <Link href={localeHref(locale, "/download")} className={className}>
       {content}
     </Link>
   );

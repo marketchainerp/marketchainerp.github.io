@@ -4,21 +4,38 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import BrandLogo from "./BrandLogo";
+import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
+import { localeHref } from "../i18n/config";
+import type { Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
 
 const links = [
-  { label: "Product", href: "#product" },
-  { label: "Intelligence", href: "#intelligence" },
-  { label: "Reports", href: "#reports" },
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Download", href: "/download" },
-];
+  { key: "product", href: "#product" },
+  { key: "intelligence", href: "#intelligence" },
+  { key: "reports", href: "#reports" },
+  { key: "features", href: "#features" },
+  { key: "pricing", href: "#pricing" },
+  { key: "download", href: "/download" },
+] as const;
 
-export default function Navbar({ onboarding = false }: { onboarding?: boolean }) {
+export default function Navbar({
+  onboarding = false,
+  locale = "en",
+  allowLanguageSwitch = !onboarding,
+}: {
+  onboarding?: boolean;
+  locale?: Locale;
+  /** Off on onboarding steps after signup: switching reloads the page and drops the in-memory password. */
+  allowLanguageSwitch?: boolean;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const navHref = (href: string) => (onboarding && href.startsWith("#") ? `/${href}` : href);
+  const t = getDictionary(locale);
+  const home = localeHref(locale, "/");
+  const navHref = (href: string) =>
+    onboarding && href.startsWith("#") ? `${home}${href}` : localeHref(locale, href);
+  const themeLabels = { light: t.theme.switchToLight, dark: t.theme.switchToDark };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -36,44 +53,45 @@ export default function Navbar({ onboarding = false }: { onboarding?: boolean })
       }`}
     >
       <nav className="mx-auto flex max-w-content items-center justify-between section-pad py-4">
-        <a href={onboarding ? "/" : "#top"} className="flex shrink-0 items-center" aria-label="MarketChain home">
+        <a href={onboarding ? home : "#top"} className="flex shrink-0 items-center" aria-label={t.common.homeAria}>
           <BrandLogo className="h-9 w-auto sm:h-10" priority />
         </a>
 
         <div className="hidden items-center gap-5 md:flex lg:gap-8">
           {links.map((link) => (
             <a
-              key={link.label}
+              key={link.key}
               href={navHref(link.href)}
               className="text-[14.5px] font-medium text-ink-700 transition-colors hover:text-navy-950"
             >
-              {link.label}
+              {t.nav.links[link.key]}
             </a>
           ))}
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          <ThemeToggle />
+          {allowLanguageSwitch && <LanguageSwitcher locale={locale} />}
+          <ThemeToggle labels={themeLabels} />
           {onboarding ? (
             <Link
-              href="/"
+              href={home}
               className="rounded-full border border-surface-line px-4 py-2 text-[14.5px] font-medium text-ink-700 transition-colors hover:bg-surface-soft"
             >
-              Back to site
+              {t.nav.backToSite}
             </Link>
           ) : (
             <>
               <Link
-                href="/signup"
+                href={localeHref(locale, "/signup")}
                 className="text-[14.5px] font-medium text-ink-700 transition-colors hover:text-navy-950"
               >
-                Sign in
+                {t.nav.signIn}
               </Link>
               <Link
-                href="/signup"
+                href={localeHref(locale, "/signup")}
                 className="group flex items-center gap-1.5 rounded-full bg-navy-950 px-4 py-2 text-[14.5px] font-medium text-white transition-colors hover:bg-navy-800"
               >
-                Start free
+                {t.nav.startFree}
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </>
@@ -83,7 +101,8 @@ export default function Navbar({ onboarding = false }: { onboarding?: boolean })
         <button
           className="p-2 text-navy-950 md:hidden"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={t.nav.toggleMenu}
+          aria-expanded={open}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -94,35 +113,39 @@ export default function Navbar({ onboarding = false }: { onboarding?: boolean })
           <div className="flex flex-col gap-4">
             {links.map((link) => (
               <a
-                key={link.label}
+                key={link.key}
                 href={navHref(link.href)}
                 onClick={() => setOpen(false)}
                 className="text-[15px] font-medium text-ink-700"
               >
-                {link.label}
+                {t.nav.links[link.key]}
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-3 border-t border-surface-line pt-4">
+              {allowLanguageSwitch && (
+                <div className="flex items-center justify-between">
+                  <span className="text-[15px] font-medium text-ink-700">{t.language.label}</span>
+                  <LanguageSwitcher locale={locale} />
+                </div>
+              )}
               <div className="flex items-center justify-between">
-                <span className="text-[15px] font-medium text-ink-700">
-                  Theme
-                </span>
-                <ThemeToggle />
+                <span className="text-[15px] font-medium text-ink-700">{t.theme.label}</span>
+                <ThemeToggle labels={themeLabels} />
               </div>
               {onboarding ? (
-                <Link href="/" className="text-[15px] font-medium text-ink-700">
-                  Back to site
+                <Link href={home} className="text-[15px] font-medium text-ink-700">
+                  {t.nav.backToSite}
                 </Link>
               ) : (
                 <>
-                  <Link href="/signup" className="text-[15px] font-medium text-ink-700">
-                    Sign in
+                  <Link href={localeHref(locale, "/signup")} className="text-[15px] font-medium text-ink-700">
+                    {t.nav.signIn}
                   </Link>
                   <Link
-                    href="/signup"
+                    href={localeHref(locale, "/signup")}
                     className="rounded-full bg-navy-950 px-4 py-2.5 text-center text-[15px] font-medium text-white"
                   >
-                    Start free
+                    {t.nav.startFree}
                   </Link>
                 </>
               )}

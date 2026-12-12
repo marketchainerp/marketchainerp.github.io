@@ -1,37 +1,45 @@
 import { Linkedin, Twitter, Facebook } from "lucide-react";
 
-type FooterLink = { label: string; href: string };
+import { localeHref } from "../i18n/config";
+import type { Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
+import type { Dictionary } from "../i18n/dictionaries";
+import { fmt } from "../i18n/format";
 
-const columns: { title: string; links: FooterLink[] }[] = [
+type LinkKey = keyof Dictionary["footer"]["links"];
+type ColumnKey = keyof Dictionary["footer"]["columns"];
+
+const columns: { key: ColumnKey; links: { key: LinkKey; href: string }[] }[] = [
   {
-    title: "Product",
+    key: "product",
     links: [
-      { label: "Product", href: "/#product" },
-      { label: "Intelligence", href: "/#intelligence" },
-      { label: "Reports", href: "/#reports" },
-      { label: "Features", href: "/#features" },
-      { label: "Pricing", href: "/#pricing" },
-      { label: "Download", href: "/download" },
-      { label: "Pro License", href: "/license/buy" },
+      { key: "product", href: "/#product" },
+      { key: "intelligence", href: "/#intelligence" },
+      { key: "reports", href: "/#reports" },
+      { key: "features", href: "/#features" },
+      { key: "pricing", href: "/#pricing" },
+      { key: "download", href: "/download" },
+      { key: "proLicense", href: "/license/buy" },
     ],
   },
   {
-    title: "Company",
+    key: "company",
     links: [
-      { label: "Company", href: "#" },
-      { label: "Contact", href: "/request-demo" },
+      { key: "company", href: "#" },
+      { key: "contact", href: "/request-demo" },
     ],
   },
   {
-    title: "Legal",
+    key: "legal",
     links: [
-      { label: "Privacy", href: "#" },
-      { label: "Terms", href: "#" },
+      { key: "privacy", href: "#" },
+      { key: "terms", href: "#" },
     ],
   },
 ];
 
-export default function Footer() {
+export default function Footer({ locale = "en" }: { locale?: Locale }) {
+  const t = getDictionary(locale).footer;
   return (
     <footer className="bg-navy-950 pt-16">
       <div className="mx-auto max-w-content section-pad">
@@ -44,7 +52,7 @@ export default function Footer() {
               <span className="text-xs font-medium text-teal-300">ERP</span>
             </div>
             <p className="mt-3 max-w-[30ch] text-[13.5px] leading-relaxed text-ink-500">
-              Business management and intelligence for growing businesses.
+              {t.tagline}
             </p>
             <div className="mt-6 flex items-center gap-4">
               <Twitter className="h-4 w-4 text-ink-500 transition-colors hover:text-white" />
@@ -54,18 +62,18 @@ export default function Footer() {
           </div>
 
           {columns.map((col) => (
-            <div key={col.title}>
+            <div key={col.key}>
               <p className="text-[12.5px] font-medium text-ink-500">
-                {col.title}
+                {t.columns[col.key]}
               </p>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((link) => (
-                  <li key={link.label}>
+                  <li key={link.key}>
                     <a
-                      href={link.href}
+                      href={localeHref(locale, link.href)}
                       className="text-[13.5px] text-ink-300 transition-colors hover:text-white"
                     >
-                      {link.label}
+                      {t.links[link.key]}
                     </a>
                   </li>
                 ))}
@@ -75,7 +83,7 @@ export default function Footer() {
         </div>
 
         <p className="py-6 text-center text-[12.5px] text-ink-500">
-          © {new Date().getFullYear()} MarketChain ERP. All rights reserved.
+          {fmt(t.rights, { year: new Date().getFullYear() })}
         </p>
       </div>
     </footer>

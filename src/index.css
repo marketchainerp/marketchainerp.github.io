@@ -80,6 +80,43 @@
     @apply px-6 sm:px-8 lg:px-10;
   }
 
+  /*
+   * Khmer pages (<html lang="km">). The Latin display fonts have no Khmer
+   * glyphs, Khmer stacks vowels and subscripts above and below the line so it
+   * needs taller lines, and letter-spacing pulls those marks apart.
+   */
+  html[lang="km"] body,
+  html[lang="km"] .font-display,
+  html[lang="km"] .font-body {
+    font-family: var(--font-khmer, "Kantumruy Pro"), "Noto Sans Khmer", sans-serif;
+  }
+
+  html[lang="km"] :is(h1, h2, h3) {
+    line-height: 1.45;
+    /* Last resort for long unspaced Khmer runs; breaks between whole clusters. */
+    overflow-wrap: anywhere;
+  }
+
+  /* Khmer glyphs are wider than Latin at the same size; keep the hero on-screen on phones. */
+  @media (max-width: 639px) {
+    html[lang="km"] h1 {
+      font-size: 32px;
+    }
+  }
+
+  html[lang="km"] [class*="tracking-"] {
+    letter-spacing: 0;
+  }
+
+  /*
+   * Section intros cap their width in `ch`, tuned for English line lengths.
+   * Khmer words are longer and unspaced, so the same cap squeezes headings
+   * into a narrow column; give Khmer intros more room.
+   */
+  html[lang="km"] :is(.max-w-\[38ch\], .max-w-\[40ch\], .max-w-\[42ch\], .max-w-\[44ch\], .max-w-\[46ch\], .max-w-\[52ch\]) {
+    max-width: 64ch;
+  }
+
   /* Brand-blue text needs the lighter tint on dark surfaces. */
   .dark .text-teal-500 {
     color: rgb(var(--color-teal-400));

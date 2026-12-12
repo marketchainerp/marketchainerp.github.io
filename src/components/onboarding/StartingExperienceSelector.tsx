@@ -6,37 +6,27 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FileUp, Sparkles, Store } from "lucide-react";
 import type { StartingExperience } from "../../types/onboarding";
-import { registerWorkspace } from "../../services/onboarding-api";
+import { onboardingErrorMessage, registerWorkspace } from "../../services/onboarding-api";
+import { localeHref } from "../../i18n/config";
+import { getDictionary } from "../../i18n/dictionaries";
+import { useLocale } from "../../i18n/useLocale";
+
 import OnboardingNavigation from "./OnboardingNavigation";
 import { useOnboardingCredentials } from "./OnboardingCredentialsProvider";
 import RegistrationComplete from "./RegistrationComplete";
 import { useOnboardingState } from "./useOnboardingState";
 
 const options = [
-  {
-    value: "DEMO" as const,
-    title: "Explore with Demo Data",
-    description:
-      "Explore MarketChain with realistic sample products, sales, inventory, purchases, and business reports.",
-    icon: Sparkles,
-    badge: "Recommended",
-  },
-  {
-    value: "FRESH" as const,
-    title: "Start Fresh",
-    description: "Start with a clean workspace and set up your real business information.",
-    icon: Store,
-  },
-  {
-    value: "IMPORT" as const,
-    title: "Import Existing Data",
-    description: "Bring your existing products and inventory into MarketChain.",
-    icon: FileUp,
-  },
+  { value: "DEMO" as const, icon: Sparkles, recommended: true },
+  { value: "FRESH" as const, icon: Store, recommended: false },
+  { value: "IMPORT" as const, icon: FileUp, recommended: false },
 ];
 
 export default function StartingExperienceSelector() {
   const router = useRouter();
+  const locale = useLocale();
+  const dictionary = getDictionary(locale).onboarding;
+  const t = dictionary.experience;
   const { state, updateState } = useOnboardingState();
   const { credentials, clearCredentials } = useOnboardingCredentials();
   const [error, setError] = useState("");
@@ -49,22 +39,22 @@ export default function StartingExperienceSelector() {
     event.preventDefault();
 
     if (!state.startingExperience) {
-      setError("Choose how you would like to get started.");
+      setError(t.required);
       return;
     }
 
     if (state.startingExperience === "DEMO") {
-      router.push("/onboarding/demo-preview");
+      router.push(localeHref(locale, "/onboarding/demo-preview"));
       return;
     }
 
     if (!state.businessName.trim() || !state.businessType) {
-      setError("Complete your business name and business type before creating a workspace.");
+      setError(t.incomplete);
       return;
     }
 
     if (!credentials) {
-      setError("Your account details were lost after a refresh. Re-enter them to continue.");
+      setError(dictionary.credentialsLost);
       return;
     }
 
@@ -82,13 +72,13 @@ export default function StartingExperienceSelector() {
         businessType: state.businessType,
         startingExperience: state.startingExperience,
       });
-      if (!result.client?.id) throw new Error("Registration response was incomplete. Please check your account before retrying.");
-      if (!result.auth?.accessToken) throw new Error("Registration succeeded, but the sign-in token was missing. Please contact support before continuing.");
+      if (!result.client?.id) throw new Error(dictionary.incompleteResponse);
+      if (!result.auth?.accessToken) throw new Error(t.missingToken);
       setAccessToken(result.auth.accessToken);
       clearCredentials();
       setCompleted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to create your workspace.");
+      setError(onboardingErrorMessage(err, dictionary.api, t.createFailed));
     } finally {
       submitting.current = false;
       setLoading(false);
@@ -110,6 +100,7 @@ export default function StartingExperienceSelector() {
         {options.map((option) => {
           const selected = state.startingExperience === option.value;
           const Icon = option.icon;
+          const text = t.options[option.value];
 
           return (
             <button
@@ -140,16 +131,16 @@ export default function StartingExperienceSelector() {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="text-[15.5px] font-semibold text-navy-950">
-                      {option.title}
+                      {text.title}
                     </span>
-                    {option.badge && (
+                    {option.recommended && (
                       <span className="rounded-full bg-navy-950 px-2 py-0.5 text-[11px] font-semibold text-white">
-                        {option.badge}
+                        {t.recommended}
                       </span>
                     )}
                   </span>
                   <span className="mt-1.5 block text-[13.5px] leading-relaxed text-ink-500">
-                    {option.description}
+                    {text.description}
                   </span>
                 </span>
               </span>
@@ -160,7 +151,7 @@ export default function StartingExperienceSelector() {
       {error && (
         <p className="mt-4 rounded-xl border border-signal-warning/30 bg-signal-warningSoft px-4 py-3 text-[13.5px] leading-relaxed text-signal-warning">
           {error}
-          {" "}<Link href="/signup" className="font-semibold underline">Edit account details</Link>
+          {" "}<Link href={localeHref(locale, "/signup")} className="font-semibold underline">{dictionary.editAccount}</Link>
         </p>
       )}
       <OnboardingNavigation
@@ -169,10 +160,10 @@ export default function StartingExperienceSelector() {
         loading={loading}
         continueLabel={
           state.startingExperience === "DEMO"
-            ? "Preview demo"
+            ? t.previewDemo
             : state.startingExperience === "IMPORT"
-            ? "Create account and import workspace"
-            : "Create account and workspace"
+            ? t.createImport
+            : t.create
         }
       />
     </form>

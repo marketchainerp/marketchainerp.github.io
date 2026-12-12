@@ -4,6 +4,9 @@ import { Download, Laptop, Monitor, Terminal } from "lucide-react";
 import type { DesktopPlatform } from "../config/downloads";
 import { platformDownloads } from "../config/downloads";
 import { usePlatform } from "../hooks/usePlatform";
+import { getDictionary } from "../i18n/dictionaries";
+import { fmt } from "../i18n/format";
+import { useLocale } from "../i18n/useLocale";
 
 const platformIcons: Record<DesktopPlatform, typeof Monitor> = {
   WINDOWS: Monitor,
@@ -14,6 +17,7 @@ const platformIcons: Record<DesktopPlatform, typeof Monitor> = {
 /** Every desktop installer, with the visitor's own OS listed first and highlighted. */
 export default function PlatformDownloads() {
   const platform = usePlatform();
+  const t = getDictionary(useLocale()).platformDownloads;
   const ordered = [...platformDownloads].sort(
     (a, b) => Number(b.platform === platform) - Number(a.platform === platform)
   );
@@ -22,8 +26,7 @@ export default function PlatformDownloads() {
     <div className="space-y-3">
       {platform === "MOBILE" && (
         <p role="status" className="rounded-xl border border-surface-line bg-surface-soft p-4 text-[14px] text-ink-700">
-          MarketChain Community Edition is a desktop app. Open this page on your Windows, Mac or Linux computer to
-          install it.
+          {t.mobileNote}
         </p>
       )}
       <ul className="space-y-3">
@@ -44,12 +47,12 @@ export default function PlatformDownloads() {
                     {item.name}
                     {current && (
                       <span className="ml-2 rounded-full bg-teal-500 px-2 py-0.5 text-[11px] font-semibold text-white">
-                        Your computer
+                        {t.yourComputer}
                       </span>
                     )}
                   </p>
                   <p className="text-[13px] text-ink-500">
-                    {item.fileDescription} · <span className="font-mono">{item.fileType}</span>
+                    {t.fileDescriptions[item.platform]} · <span className="font-mono">{item.fileType}</span>
                   </p>
                 </div>
               </div>
@@ -58,7 +61,7 @@ export default function PlatformDownloads() {
                   href={item.url}
                   download
                   rel="noopener"
-                  aria-label={`Download for ${item.name} (${item.fileType})`}
+                  aria-label={fmt(t.downloadAria, { name: item.name, fileType: item.fileType })}
                   className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors ${
                     current
                       ? "bg-teal-500 text-white hover:bg-teal-400"
@@ -66,11 +69,11 @@ export default function PlatformDownloads() {
                   }`}
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  Download {item.fileType}
+                  {fmt(t.download, { fileType: item.fileType })}
                 </a>
               ) : (
                 <span className="inline-flex shrink-0 items-center justify-center rounded-full bg-surface-soft px-5 py-2.5 text-[13.5px] font-medium text-ink-500">
-                  Coming soon
+                  {t.comingSoon}
                 </span>
               )}
             </li>
