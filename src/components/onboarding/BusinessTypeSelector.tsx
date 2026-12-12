@@ -21,6 +21,10 @@ import type { LucideIcon } from "lucide-react";
 import type { BusinessTypeOption } from "../../types/onboarding";
 import OnboardingNavigation from "./OnboardingNavigation";
 import { useOnboardingState } from "./useOnboardingState";
+import { localeHref } from "../../i18n/config";
+import { getDictionary } from "../../i18n/dictionaries";
+import { useLocale } from "../../i18n/useLocale";
+
 
 const iconsByName: Record<string, LucideIcon> = {
   "shopping-cart": ShoppingCart,
@@ -45,6 +49,8 @@ export default function BusinessTypeSelector({
   loadError: string;
 }) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = getDictionary(locale).onboarding;
   const { state, updateState } = useOnboardingState();
   const [error, setError] = useState("");
 
@@ -52,11 +58,11 @@ export default function BusinessTypeSelector({
     event.preventDefault();
 
     if (!state.businessType || !businessTypes.some((type) => type.code === state.businessType)) {
-      setError("Choose the option that best describes your business.");
+      setError(t.businessType.required);
       return;
     }
 
-    router.push("/onboarding/experience");
+    router.push(localeHref(locale, "/onboarding/experience"));
   }
 
   return (
@@ -65,7 +71,7 @@ export default function BusinessTypeSelector({
         <div role="alert" className="mb-4 rounded-xl border border-signal-warning/30 bg-signal-warningSoft px-4 py-3 text-[13px] text-signal-warning">
           <p>{loadError}</p>
           <button type="button" onClick={() => router.refresh()} className="mt-2 font-semibold underline">
-            Try again
+            {t.businessType.tryAgain}
           </button>
         </div>
       )}
@@ -73,6 +79,8 @@ export default function BusinessTypeSelector({
         {businessTypes.map((type) => {
           const Icon = iconsByName[type.icon] ?? Store;
           const selected = state.businessType === type.code;
+          // The backend sends English names; use the translation for known codes.
+          const text = t.businessTypes[type.code] ?? type;
 
           return (
             <button
@@ -100,10 +108,10 @@ export default function BusinessTypeSelector({
                 />
               </span>
               <span className="mt-4 block text-[15px] font-semibold text-navy-950">
-                {type.label}
+                {text.label}
               </span>
               <span className="mt-1.5 block text-[13px] leading-relaxed text-ink-500">
-                {type.description}
+                {text.description}
               </span>
             </button>
           );

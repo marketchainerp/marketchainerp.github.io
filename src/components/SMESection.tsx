@@ -1,34 +1,23 @@
-const comparisons = [
-  {
-    technical: "Inventory turnover ratio: 4.2",
-    plain: "Your inventory is moving at a healthy pace.",
-  },
-  {
-    technical: "Stock = 1,200 units",
-    plain:
-      "You have approximately 72 days of inventory based on recent sales velocity.",
-  },
-];
+import type { Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
 
-export default function SMESection() {
+export default function SMESection({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).sme;
   return (
     <section className="bg-surface-soft py-20 sm:py-28">
       <div className="mx-auto max-w-content section-pad">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
           <div>
             <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-tight text-navy-950 sm:text-[38px]">
-              Built for the people running the business.
+              {t.title}
             </h2>
             <p className="mt-5 max-w-[42ch] text-[16px] leading-relaxed text-ink-500">
-              MarketChain is designed for business owners who don't
-              necessarily have financial analysts, data analysts, inventory
-              specialists, procurement teams, or a large IT department.
-              MarketChain makes business information understandable.
+              {t.subtitle}
             </p>
           </div>
 
           <div className="space-y-4">
-            {comparisons.map((c) => (
+            {t.comparisons.map((c) => (
               <div
                 key={c.technical}
                 className="rounded-xl2 border border-surface-line bg-white p-6"

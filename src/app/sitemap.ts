@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "../config/site";
+import { absoluteUrl, languageAlternates } from "../config/site";
+import { localeHref } from "../i18n/config";
 
 export const dynamic = "force-static";
 
@@ -11,12 +12,24 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/signup/", priority: 0.5, changeFrequency: "monthly" },
 ];
 
+function absoluteLanguages(path: string) {
+  const languages = languageAlternates(path);
+  if (!languages) return undefined;
+  return Object.fromEntries(Object.entries(languages).map(([lang, href]) => [lang, absoluteUrl(href)]));
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return pages.map(({ path, priority, changeFrequency }) => ({
-    url: absoluteUrl(path),
-    lastModified,
-    changeFrequency,
-    priority,
-  }));
+  return pages.flatMap(({ path, priority, changeFrequency }) => {
+    const languages = absoluteLanguages(path);
+    const entry = (href: string) => ({
+      url: absoluteUrl(href),
+      lastModified,
+      changeFrequency,
+      priority,
+      ...(languages && { alternates: { languages } }),
+    });
+    // Khmer pages are listed only once they exist (see localizedPaths).
+    return languages ? [entry(path), entry(localeHref("km", path))] : [entry(path)];
+  });
 }

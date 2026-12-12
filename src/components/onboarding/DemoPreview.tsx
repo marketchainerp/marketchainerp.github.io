@@ -5,7 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { demoPreviewByBusinessType, unavailableDemoPreview } from "../../config/business-type-preview";
-import { registerWorkspace } from "../../services/onboarding-api";
+import { onboardingErrorMessage, registerWorkspace } from "../../services/onboarding-api";
+import { localeHref } from "../../i18n/config";
+import { getDictionary, translateText } from "../../i18n/dictionaries";
+import { useLocale } from "../../i18n/useLocale";
+
 import OnboardingNavigation from "./OnboardingNavigation";
 import { useOnboardingCredentials } from "./OnboardingCredentialsProvider";
 import RegistrationComplete from "./RegistrationComplete";
@@ -13,6 +17,10 @@ import { useOnboardingState } from "./useOnboardingState";
 
 export default function DemoPreview() {
   const router = useRouter();
+  const locale = useLocale();
+  const dictionary = getDictionary(locale).onboarding;
+  const t = dictionary.demoPreview;
+  const tr = (english: string) => translateText(dictionary.previewText, english);
   const { state } = useOnboardingState();
   const { credentials, clearCredentials } = useOnboardingCredentials();
   const [error, setError] = useState("");
@@ -27,14 +35,14 @@ export default function DemoPreview() {
 
   async function createDemo() {
     if (!state.businessName.trim() || !state.businessType) {
-      router.push("/onboarding/business");
+      router.push(localeHref(locale, "/onboarding/business"));
       return;
     }
 
     if (!preview?.demoSupported) return;
 
     if (!credentials) {
-      setError("Your account details were lost after a refresh. Re-enter them to continue.");
+      setError(dictionary.credentialsLost);
       return;
     }
 
@@ -52,12 +60,12 @@ export default function DemoPreview() {
         businessType: state.businessType,
         startingExperience: "DEMO",
       });
-      if (!result.client?.id) throw new Error("Registration response was incomplete. Please check your account before retrying.");
+      if (!result.client?.id) throw new Error(dictionary.incompleteResponse);
       setDemoReady(result.demo?.status === "READY");
       clearCredentials();
       setCompleted(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to create your demo workspace.");
+      setError(onboardingErrorMessage(err, dictionary.api, t.createFailed));
     } finally {
       submitting.current = false;
       setLoading(false);
@@ -70,14 +78,14 @@ export default function DemoPreview() {
     return (
       <div>
         <p className="rounded-xl border border-signal-warning/30 bg-signal-warningSoft px-4 py-3 text-[13.5px] leading-relaxed text-signal-warning">
-          Choose a business type before previewing demo data.
+          {t.chooseFirst}
         </p>
         <OnboardingNavigation backHref="/onboarding/experience">
           <Link
-            href="/onboarding/business-type"
+            href={localeHref(locale, "/onboarding/business-type")}
             className="rounded-full bg-navy-950 px-5 py-2.5 text-center text-[14.5px] font-semibold text-white transition-colors hover:bg-navy-800"
           >
-            Choose business type
+            {t.chooseType}
           </Link>
         </OnboardingNavigation>
       </div>
@@ -88,35 +96,35 @@ export default function DemoPreview() {
     <div>
       <div className="rounded-xl border border-surface-line bg-surface-soft p-5">
         <h2 className="font-display text-[24px] font-bold tracking-tight text-navy-950">
-          {preview.title}
+          {tr(preview.title)}
         </h2>
         <p className="mt-2 text-[14.5px] leading-relaxed text-ink-500">
-          {preview.description}
+          {tr(preview.description)}
         </p>
       </div>
 
       {preview.demoSupported ? (
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <PreviewList title="Products" items={preview.products} />
+          <PreviewList title={t.products} items={preview.products.map(tr)} />
           {preview.ingredients && (
-            <PreviewList title="Ingredients" items={preview.ingredients} />
+            <PreviewList title={t.ingredients} items={preview.ingredients.map(tr)} />
           )}
-          <PreviewList title="Included Features" items={preview.features} wide />
+          <PreviewList title={t.features} items={preview.features.map(tr)} wide />
         </div>
       ) : (
         <p className="mt-5 rounded-xl border border-signal-warning/30 bg-signal-warningSoft px-4 py-3 text-[13.5px] leading-relaxed text-signal-warning">
-          {preview.unavailableMessage}
+          {preview.unavailableMessage && tr(preview.unavailableMessage)}
         </p>
       )}
 
       <p className="mt-5 rounded-xl border border-teal-500/20 bg-teal-100 px-4 py-3 text-[13.5px] font-medium text-navy-950">
-        Demo data is separate from your real business data.
+        {t.separate}
       </p>
 
       {error && (
         <p className="mt-4 rounded-xl border border-signal-warning/30 bg-signal-warningSoft px-4 py-3 text-[13.5px] leading-relaxed text-signal-warning">
           {error}
-          {" "}<Link href="/signup" className="font-semibold underline">Edit account details</Link>
+          {" "}<Link href={localeHref(locale, "/signup")} className="font-semibold underline">{dictionary.editAccount}</Link>
         </p>
       )}
 
@@ -127,7 +135,7 @@ export default function DemoPreview() {
           disabled={!preview.demoSupported || loading}
           className="rounded-full bg-navy-950 px-5 py-2.5 text-[14.5px] font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:bg-ink-300"
         >
-          {loading ? "Creating demo..." : preview.createLabel}
+          {loading ? t.creating : tr(preview.createLabel)}
         </button>
       </OnboardingNavigation>
     </div>

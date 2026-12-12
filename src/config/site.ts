@@ -1,3 +1,6 @@
+import { defaultLocale, isLocalized, localeHref, localeMeta, locales } from "../i18n/config";
+import type { Locale } from "../i18n/config";
+
 /**
  * Public site identity used for SEO (canonical links, sitemap, social cards, structured data).
  * The production origin comes from NEXT_PUBLIC_SITE_URL; it is never hardcoded.
@@ -46,24 +49,49 @@ export const site = {
   locale: "en_US",
 };
 
-type PageSeo = { title: string; description: string; path: string; socialTitle?: string };
+type PageSeo = {
+  title: string;
+  description: string;
+  /** Path without a locale prefix, e.g. "/" or "/download/". */
+  path: string;
+  socialTitle?: string;
+  locale?: Locale;
+};
+
+/**
+ * hreflang links for a page that exists in every locale; undefined otherwise,
+ * so search engines are never pointed at a missing translation.
+ */
+export function languageAlternates(path: string) {
+  if (!isLocalized(path)) return undefined;
+  return {
+    en: path,
+    km: localeHref("km", path),
+    "x-default": path,
+  };
+}
 
 /**
  * Per-page metadata with its own canonical URL and complete social cards.
  * Next.js replaces (does not merge) openGraph/twitter objects from the root layout,
  * so every page repeats the shared fields here.
  */
-export function pageMetadata({ title, description, path, socialTitle }: PageSeo) {
+export function pageMetadata({ title, description, path, socialTitle, locale = defaultLocale }: PageSeo) {
   const shareTitle = socialTitle ?? title;
+  const url = localeHref(locale, path);
+  const languages = languageAlternates(path);
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url, ...(languages && { languages }) },
     openGraph: {
       type: "website" as const,
-      locale: site.locale,
+      locale: localeMeta[locale].ogLocale,
+      ...(languages && {
+        alternateLocale: locales.filter((item) => item !== locale).map((item) => localeMeta[item].ogLocale),
+      }),
       siteName: site.name,
-      url: path,
+      url,
       title: shareTitle,
       description,
       images: [site.ogImage],

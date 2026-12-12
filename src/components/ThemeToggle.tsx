@@ -18,7 +18,11 @@ function getInitialTheme(): Theme {
     : "light";
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({
+  labels = { light: "Switch to light mode", dark: "Switch to dark mode" },
+}: {
+  labels?: { light: string; dark: string };
+}) {
   const [theme, setTheme] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
@@ -42,8 +46,8 @@ export default function ThemeToggle() {
       type="button"
       onClick={() => setTheme(nextTheme)}
       className="flex h-9 w-9 items-center justify-center rounded-full border border-surface-line bg-surface text-ink-700 transition-colors hover:bg-surface-soft hover:text-navy-950"
-      aria-label={`Switch to ${nextTheme} mode`}
-      title={`Switch to ${nextTheme} mode`}
+      aria-label={labels[nextTheme]}
+      title={labels[nextTheme]}
     >
       <Icon className="h-4 w-4" strokeWidth={1.9} />
     </button>

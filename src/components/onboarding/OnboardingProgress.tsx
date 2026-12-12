@@ -1,6 +1,4 @@
-const steps = ["Account", "Business", "Type", "Experience"];
-
-export default function OnboardingProgress({ currentStep }: { currentStep: number }) {
+export default function OnboardingProgress({ currentStep, steps }: { currentStep: number; steps: string[] }) {
   return (
     <ol className="grid grid-cols-4 overflow-hidden rounded-xl border border-surface-line bg-white">
       {steps.map((step, index) => {

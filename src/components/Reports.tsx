@@ -1,48 +1,21 @@
 import { ArrowUpRight } from "lucide-react";
+import type { Locale } from "../i18n/config";
+import { getDictionary } from "../i18n/dictionaries";
 
-const reports = [
-  {
-    question: "Are my sales performing?",
-    report: "Financial & Sales Reports",
-  },
-  {
-    question: "Am I purchasing too much?",
-    report: "Purchase vs Sales",
-  },
-  {
-    question: "Which products are sitting too long?",
-    report: "Stock Age",
-  },
-  {
-    question: "Where is my inventory at risk?",
-    report: "Overstock Risk",
-  },
-  {
-    question: "Are my suppliers increasing prices?",
-    report: "Purchase Price Increase",
-  },
-  {
-    question: "When should I reorder?",
-    report: "Reorder Recommendation",
-  },
-  {
-    question: "Can my business sustain its current operation?",
-    report: "Financial Intelligence",
-  },
-];
 
-export default function Reports() {
+export default function Reports({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).reports;
   return (
     <section id="reports" className="bg-surface-soft py-20 sm:py-28">
       <div className="mx-auto max-w-content section-pad">
         <div className="max-w-[40ch]">
           <h2 className="font-display text-[32px] font-bold leading-[1.15] tracking-tight text-navy-950 sm:text-[38px]">
-            Reports that answer business questions.
+            {t.title}
           </h2>
         </div>
 
         <div className="mt-12 divide-y divide-surface-line rounded-xl2 border border-surface-line bg-white">
-          {reports.map((r) => (
+          {t.items.map((r) => (
             <div
               key={r.question}
               className="group flex flex-col gap-2 px-6 py-5 transition-colors hover:bg-teal-100/25 sm:flex-row sm:items-center sm:justify-between sm:py-4"

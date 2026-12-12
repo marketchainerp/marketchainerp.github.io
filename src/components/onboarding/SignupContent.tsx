@@ -3,21 +3,23 @@
 import { useSearchParams } from "next/navigation";
 import OnboardingLayout from "./OnboardingLayout";
 import SignupForm from "./SignupForm";
+import type { Locale } from "../../i18n/config";
+import { getDictionary } from "../../i18n/dictionaries";
 
 /** Reads ?experience=DEMO in the browser, so /signup works as a static page. */
-export default function SignupContent() {
-  return <SignupView demoIntent={useSearchParams().get("experience") === "DEMO"} />;
+export default function SignupContent({ locale = "en" }: { locale?: Locale }) {
+  return <SignupView locale={locale} demoIntent={useSearchParams().get("experience") === "DEMO"} />;
 }
 
 /** Also rendered into the static HTML (as the standard sign-up) until the browser reads the URL. */
-export function SignupView({ demoIntent }: { demoIntent: boolean }) {
+export function SignupView({ demoIntent, locale = "en" }: { demoIntent: boolean; locale?: Locale }) {
+  const t = getDictionary(locale).onboarding.signup;
   return (
     <OnboardingLayout
       currentStep={1}
-      title={demoIntent ? "Try MarketChain with demo data" : "Create your MarketChain account"}
-      subtitle={demoIntent
-        ? "Enter your account details, then choose your business type. Your account will be created when you confirm the demo."
-        : "Enter your account details. We will create your account when you confirm your business setup."}
+      locale={locale}
+      title={demoIntent ? t.titleDemo : t.title}
+      subtitle={demoIntent ? t.subtitleDemo : t.subtitle}
     >
       <SignupForm demoIntent={demoIntent} />
     </OnboardingLayout>

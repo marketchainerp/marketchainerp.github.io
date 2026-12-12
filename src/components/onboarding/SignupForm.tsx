@@ -6,8 +6,13 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Facebook, MessageCircle } from "lucide-react";
 import {
   getSocialSignupUrl,
+  onboardingErrorMessage,
   type SignupProvider,
 } from "../../services/onboarding-api";
+import { localeHref } from "../../i18n/config";
+import { getDictionary } from "../../i18n/dictionaries";
+import { useLocale } from "../../i18n/useLocale";
+
 import { useOnboardingCredentials } from "./OnboardingCredentialsProvider";
 import { saveOnboardingState } from "./useOnboardingState";
 
@@ -37,6 +42,9 @@ const showSocialSignup = false;
 
 export default function SignupForm({ demoIntent = false }: { demoIntent?: boolean }) {
   const router = useRouter();
+  const locale = useLocale();
+  const dictionary = getDictionary(locale).onboarding;
+  const t = dictionary.signup;
   const { credentials, setCredentials } = useOnboardingCredentials();
   const [email, setEmail] = useState(credentials?.email ?? "");
   const [password, setPassword] = useState(credentials?.password ?? "");
@@ -51,7 +59,7 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
       window.location.assign(getSocialSignupUrl(provider));
     } catch (err) {
       setProviderLoading(null);
-      setError(err instanceof Error ? err.message : "Unable to start social signup.");
+      setError(onboardingErrorMessage(err, dictionary.api, t.errors.social));
     }
   }
 
@@ -60,19 +68,19 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
     const normalizedEmail = email.trim();
 
     if (!normalizedEmail) {
-      setError("Enter your email address.");
+      setError(t.errors.email);
       return;
     }
 
     if (password.length < 8) {
-      setError("Use at least 8 characters for your password.");
+      setError(t.errors.password);
       return;
     }
 
     setError("");
     setCredentials({ email: normalizedEmail, password });
     if (demoIntent) saveOnboardingState({ startingExperience: "DEMO" });
-    router.push("/onboarding/business");
+    router.push(localeHref(locale, "/onboarding/business"));
   }
 
   return (
@@ -89,7 +97,7 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
                 className="flex items-center justify-center gap-2 rounded-full border border-surface-line bg-white px-4 py-3 text-[14px] font-semibold text-navy-950 transition-colors hover:bg-surface-soft disabled:cursor-not-allowed disabled:text-ink-300"
               >
                 <Icon className="h-4 w-4" strokeWidth={1.9} />
-                {providerLoading === id ? "Opening..." : label}
+                {providerLoading === id ? t.opening : label}
               </button>
             ))}
           </div>
@@ -97,7 +105,7 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
           <div className="flex items-center gap-3">
             <span className="h-px flex-1 bg-surface-line" />
             <span className="text-[12.5px] font-medium text-ink-500">
-              or use email
+              {t.orEmail}
             </span>
             <span className="h-px flex-1 bg-surface-line" />
           </div>
@@ -106,7 +114,7 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
 
       <div>
         <label htmlFor="email" className="text-[13.5px] font-semibold text-navy-950">
-          Email
+          {t.email}
         </label>
         <input
           id="email"
@@ -115,12 +123,12 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           className="mt-2 w-full rounded-xl border border-surface-line px-4 py-3 text-[15px] text-navy-950 outline-none transition-colors focus:border-teal-500"
-          placeholder="you@example.com"
+          placeholder={t.emailPlaceholder}
         />
       </div>
       <div>
         <label htmlFor="password" className="text-[13.5px] font-semibold text-navy-950">
-          Password
+          {t.password}
         </label>
         <input
           id="password"
@@ -129,7 +137,7 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           className="mt-2 w-full rounded-xl border border-surface-line px-4 py-3 text-[15px] text-navy-950 outline-none transition-colors focus:border-teal-500"
-          placeholder="Minimum 8 characters"
+          placeholder={t.passwordPlaceholder}
         />
       </div>
       {error && (
@@ -141,11 +149,11 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
         type="submit"
         className="group flex w-full items-center justify-center gap-2 rounded-full bg-navy-950 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:bg-ink-300"
       >
-        Continue
+        {dictionary.continue}
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </button>
       <p className="text-center text-[13.5px] text-ink-500">
-        Your account will be created after you confirm the business setup.
+        {t.note}
       </p>
     </form>
   );
