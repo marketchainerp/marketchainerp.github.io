@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Benefits from "../components/Benefits";
 import CTA from "../components/CTA";
 import Differentiator from "../components/Differentiator";
@@ -13,10 +14,19 @@ import RunYourWay from "../components/RunYourWay";
 import Reports from "../components/Reports";
 import SMESection from "../components/SMESection";
 import Workflow from "../components/Workflow";
+import JsonLd from "../components/JsonLd";
+import { pageMetadata, site } from "../config/site";
+import { faqJsonLd, organizationJsonLd, softwareJsonLd } from "../config/structuredData";
+
+export const metadata: Metadata = {
+  ...pageMetadata({ title: site.title, description: site.description, path: "/" }),
+  title: { absolute: site.title },
+};
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
+      <JsonLd data={[organizationJsonLd, softwareJsonLd, faqJsonLd]} />
       <Navbar />
       <main>
         <Hero />

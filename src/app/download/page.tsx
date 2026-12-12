@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbJsonLd, softwareJsonLd } from "../../config/structuredData";
+import { pageMetadata } from "../../config/site";
 import Link from "next/link";
 import { ArrowRight, HardDrive, KeyRound, ShieldCheck, WifiOff } from "lucide-react";
 import NotifyForm from "../../components/NotifyForm";
@@ -6,10 +9,13 @@ import PlatformDownloads from "../../components/PlatformDownloads";
 import StandalonePage, { SectionCard } from "../../components/StandalonePage";
 import { platformDownloads, releasesUrl } from "../../config/downloads";
 
-export const metadata: Metadata = {
-  title: "Download MarketChain Community Edition",
-  description: "Install MarketChain on your own computer. Free forever, works offline.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Download Free POS Software for Windows & macOS",
+  socialTitle: "Download MarketChain Community Edition — free offline POS",
+  description:
+    "Download MarketChain Community Edition: free POS and inventory software that runs offline on your own Windows or Mac computer. No card, no time limit.",
+  path: "/download/",
+});
 
 const benefits = [
   { icon: WifiOff, title: "Works offline", text: "Keep selling during internet outages. Everything runs on your computer." },
@@ -29,6 +35,7 @@ export default function DownloadPage() {
 
   return (
     <StandalonePage>
+      <JsonLd data={[softwareJsonLd, breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Download", path: "/download/" }])]} />
       <div className="mx-auto max-w-[760px] space-y-6">
         <SectionCard>
           <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-teal-500">Community Edition</p>

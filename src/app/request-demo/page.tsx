@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
 import GuidedDemoRequestForm from "../../components/GuidedDemoRequestForm";
 import type { DemoContactMethod } from "../../components/GuidedDemoRequestForm";
+import { pageMetadata } from "../../config/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Request a Guided Demo",
+  socialTitle: "Request a guided MarketChain demo",
+  description:
+    "Book a guided MarketChain demo. See how POS, inventory, purchasing and business reports work for your shop, café or restaurant.",
+  path: "/request-demo/",
+});
 
 function contactUrl(value: string | undefined, hostname: string) {
   if (!value) return null;

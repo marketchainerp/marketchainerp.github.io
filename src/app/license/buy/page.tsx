@@ -1,14 +1,20 @@
 import type { Metadata } from "next";
+import JsonLd from "../../../components/JsonLd";
+import { breadcrumbJsonLd } from "../../../config/structuredData";
+import { pageMetadata } from "../../../config/site";
 import Link from "next/link";
 import { Check, FileKey, KeyRound, QrCode, RefreshCw, Wifi } from "lucide-react";
 import NotifyForm from "../../../components/NotifyForm";
 import StandalonePage, { SectionCard } from "../../../components/StandalonePage";
 import { PRO_UPDATES_PRICE_PER_YEAR, pricingPlans } from "../../../config/pricing";
 
-export const metadata: Metadata = {
-  title: "Buy MarketChain Pro License",
-  description: "Unlock every MarketChain feature offline with a one-time license.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Pro License — One-Time Purchase for Offline POS & ERP",
+  socialTitle: "MarketChain Pro License — one-time purchase",
+  description:
+    "Upgrade MarketChain Community Edition to Pro with a one-time license. Unlock every feature offline: full reports, multiple terminals and more. Keep your data.",
+  path: "/license/buy/",
+});
 
 const activationMethods = [
   { icon: Wifi, title: "Online", text: "Enter your key once while connected. After that, no internet is needed." },
@@ -21,6 +27,7 @@ export default function BuyLicensePage() {
 
   return (
     <StandalonePage>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "Pro License", path: "/license/buy/" }])} />
       <div className="mx-auto max-w-[760px] space-y-6">
         <SectionCard>
           <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-teal-500">Pro License</p>
