@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, PlayCircle } from "lucide-react";
+import { Cloud, PlayCircle } from "lucide-react";
+import CommunityDownloadButton from "./CommunityDownloadButton";
 import DashboardPreview from "./DashboardPreview";
 
 export default function Hero() {
@@ -40,13 +41,7 @@ export default function Hero() {
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                href="/signup"
-                className="group flex items-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-[15px] font-semibold text-navy-950 transition-colors hover:bg-teal-400"
-              >
-                Start free
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
+              <CommunityDownloadButton />
               <Link
                 href="/signup?experience=DEMO"
                 className="rounded-full border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
@@ -54,7 +49,7 @@ export default function Hero() {
                 Try a demo
               </Link>
             </div>
-            <div className="mt-4">
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
               <a
                 href="#workflow"
                 className="inline-flex items-center gap-2 text-[14px] font-medium text-white/85 transition-colors hover:text-white"
@@ -62,6 +57,13 @@ export default function Hero() {
                 <PlayCircle className="h-5 w-5" />
                 See how it works
               </a>
+              <Link
+                href="/signup"
+                className="inline-flex items-center gap-2 text-[14px] font-medium text-white/85 transition-colors hover:text-white"
+              >
+                <Cloud className="h-5 w-5" />
+                Prefer the cloud? Start a free trial
+              </Link>
             </div>
 
             <div className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-ink-300">

@@ -1,22 +1,10 @@
-import OnboardingLayout from "../../components/onboarding/OnboardingLayout";
-import SignupForm from "../../components/onboarding/SignupForm";
+import { Suspense } from "react";
+import SignupContent, { SignupView } from "../../components/onboarding/SignupContent";
 
-export default function SignupPage({
-  searchParams,
-}: {
-  searchParams?: { experience?: string };
-}) {
-  const demoIntent = searchParams?.experience === "DEMO";
-
+export default function SignupPage() {
   return (
-    <OnboardingLayout
-      currentStep={1}
-      title={demoIntent ? "Try MarketChain with demo data" : "Create your MarketChain account"}
-      subtitle={demoIntent
-        ? "Enter your account details, then choose your business type. Your account will be created when you confirm the demo."
-        : "Enter your account details. We will create your account when you confirm your business setup."}
-    >
-      <SignupForm demoIntent={demoIntent} />
-    </OnboardingLayout>
+    <Suspense fallback={<SignupView demoIntent={false} />}>
+      <SignupContent />
+    </Suspense>
   );
 }

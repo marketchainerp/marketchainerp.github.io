@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function CTA() {
   return (
-    <section id="pricing" className="relative overflow-hidden bg-navy-950 py-24">
+    <section id="get-started" className="relative overflow-hidden bg-navy-950 py-24">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-teal-500/15 blur-[160px]"
@@ -20,7 +20,7 @@ export default function CTA() {
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/signup"
-            className="group flex items-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-[15px] font-semibold text-navy-950 transition-colors hover:bg-teal-400"
+            className="group flex items-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-teal-400"
           >
             Start free
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

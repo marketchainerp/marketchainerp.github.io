@@ -1,17 +1,33 @@
 import { Linkedin, Twitter, Facebook } from "lucide-react";
 
-const columns = [
+type FooterLink = { label: string; href: string };
+
+const columns: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
-    links: ["Product", "Intelligence", "Reports", "Features", "Pricing"],
+    links: [
+      { label: "Product", href: "/#product" },
+      { label: "Intelligence", href: "/#intelligence" },
+      { label: "Reports", href: "/#reports" },
+      { label: "Features", href: "/#features" },
+      { label: "Pricing", href: "/#pricing" },
+      { label: "Download", href: "/download" },
+      { label: "Pro License", href: "/license/buy" },
+    ],
   },
   {
     title: "Company",
-    links: ["Company", "Contact"],
+    links: [
+      { label: "Company", href: "#" },
+      { label: "Contact", href: "/request-demo" },
+    ],
   },
   {
     title: "Legal",
-    links: ["Privacy", "Terms"],
+    links: [
+      { label: "Privacy", href: "#" },
+      { label: "Terms", href: "#" },
+    ],
   },
 ];
 
@@ -25,7 +41,7 @@ export default function Footer() {
               <span className="font-display text-[18px] font-bold text-white">
                 MarketChain
               </span>
-              <span className="text-xs font-medium text-teal-400">ERP</span>
+              <span className="text-xs font-medium text-teal-300">ERP</span>
             </div>
             <p className="mt-3 max-w-[30ch] text-[13.5px] leading-relaxed text-ink-500">
               Business management and intelligence for growing businesses.
@@ -44,12 +60,12 @@ export default function Footer() {
               </p>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((link) => (
-                  <li key={link}>
+                  <li key={link.label}>
                     <a
-                      href="#"
+                      href={link.href}
                       className="text-[13.5px] text-ink-300 transition-colors hover:text-white"
                     >
-                      {link}
+                      {link.label}
                     </a>
                   </li>
                 ))}

@@ -10,10 +10,11 @@
     --color-navy-800: 21 41 68;
     --color-navy-700: 29 58 95;
     --color-navy-600: 40 81 127;
-    --color-teal-500: 14 165 160;
-    --color-teal-400: 47 198 190;
-    --color-teal-300: 126 221 214;
-    --color-teal-100: 227 247 245;
+    /* Brand blue scale ("teal" token names kept for compatibility). 500 = #0d41a9 */
+    --color-teal-500: 13 65 169;
+    --color-teal-400: 30 87 199;
+    --color-teal-300: 138 170 240;
+    --color-teal-100: 230 237 251;
     --color-signal-positive: 26 158 107;
     --color-signal-positive-soft: 228 245 236;
     --color-signal-warning: 200 121 10;
@@ -36,10 +37,11 @@
     --color-navy-800: 197 208 223;
     --color-navy-700: 154 170 191;
     --color-navy-600: 126 148 176;
-    --color-teal-500: 47 198 190;
-    --color-teal-400: 126 221 214;
-    --color-teal-300: 14 165 160;
-    --color-teal-100: 18 51 56;
+    /* Brighter brand blues so text and buttons stay readable on dark surfaces. */
+    --color-teal-500: 59 110 214;
+    --color-teal-400: 90 137 230;
+    --color-teal-300: 138 170 240;
+    --color-teal-100: 20 36 72;
     --color-signal-positive: 76 205 145;
     --color-signal-positive-soft: 20 55 42;
     --color-signal-warning: 241 177 73;
@@ -64,8 +66,7 @@
   }
 
   ::selection {
-    background-color: theme("colors.teal.300");
-    color: theme("colors.navy.950");
+    background-color: rgb(var(--color-teal-500) / 0.3);
   }
 
   :focus-visible {
@@ -77,6 +78,11 @@
 @layer utilities {
   .section-pad {
     @apply px-6 sm:px-8 lg:px-10;
+  }
+
+  /* Brand-blue text needs the lighter tint on dark surfaces. */
+  .dark .text-teal-500 {
+    color: rgb(var(--color-teal-400));
   }
 
   .dark .bg-white {

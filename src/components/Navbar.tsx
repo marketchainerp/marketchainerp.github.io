@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
@@ -11,12 +12,13 @@ const links = [
   { label: "Reports", href: "#reports" },
   { label: "Features", href: "#features" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Download", href: "/download" },
 ];
 
 export default function Navbar({ onboarding = false }: { onboarding?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const navHref = (href: string) => onboarding ? `/${href}` : href;
+  const navHref = (href: string) => (onboarding && href.startsWith("#") ? `/${href}` : href);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -34,16 +36,11 @@ export default function Navbar({ onboarding = false }: { onboarding?: boolean })
       }`}
     >
       <nav className="mx-auto flex max-w-content items-center justify-between section-pad py-4">
-        <a href={onboarding ? "/" : "#top"} className="flex items-baseline gap-2">
-          <span className="font-display text-[19px] font-bold tracking-tight text-navy-950">
-            MarketChain
-          </span>
-          <span className="font-body text-xs font-medium text-teal-500">
-            ERP
-          </span>
+        <a href={onboarding ? "/" : "#top"} className="flex shrink-0 items-center" aria-label="MarketChain home">
+          <BrandLogo className="h-9 w-auto sm:h-10" priority />
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
           {links.map((link) => (
             <a
               key={link.label}

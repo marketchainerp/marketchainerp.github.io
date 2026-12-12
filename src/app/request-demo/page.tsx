@@ -1,8 +1,6 @@
 import GuidedDemoRequestForm from "../../components/GuidedDemoRequestForm";
 import type { DemoContactMethod } from "../../components/GuidedDemoRequestForm";
 
-export const dynamic = "force-dynamic";
-
 function contactUrl(value: string | undefined, hostname: string) {
   if (!value) return null;
   try {
@@ -28,5 +26,5 @@ export default function RequestDemoPage() {
     contacts.push({ kind: "email", href: `mailto:${email}?subject=Request%20a%20MarketChain%20guided%20demo`, detail: email });
   }
 
-  return <GuidedDemoRequestForm available={Boolean(process.env.MARKETCHAIN_DEMO_REQUEST_URL)} contacts={contacts} />;
+  return <GuidedDemoRequestForm contacts={contacts} />;
 }

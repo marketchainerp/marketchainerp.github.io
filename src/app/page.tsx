@@ -7,7 +7,9 @@ import Footer from "../components/Footer";
 import Hero from "../components/Hero";
 import Intelligence from "../components/Intelligence";
 import Navbar from "../components/Navbar";
+import Pricing from "../components/Pricing";
 import Problem from "../components/Problem";
+import RunYourWay from "../components/RunYourWay";
 import Reports from "../components/Reports";
 import SMESection from "../components/SMESection";
 import Workflow from "../components/Workflow";
@@ -27,6 +29,8 @@ export default function Home() {
         <Workflow />
         <SMESection />
         <Benefits />
+        <RunYourWay />
+        <Pricing />
         <CTA />
       </main>
       <Footer />

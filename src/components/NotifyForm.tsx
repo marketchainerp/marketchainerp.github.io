@@ -1,0 +1,96 @@
+"use client";
+
+import { useRef, useState } from "react";
+import type { FormEvent } from "react";
+import { Bell } from "lucide-react";
+import { notifyEndpoint, postForm } from "../config/forms";
+
+type NotifyTopic = "COMMUNITY_DOWNLOAD" | "PRO_LICENSE";
+
+export default function NotifyForm({
+  topic,
+  buttonLabel = "Notify me",
+}: {
+  topic: NotifyTopic;
+  buttonLabel?: string;
+}) {
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
+  const submitting = useRef(false);
+
+  if (!notifyEndpoint) {
+    return (
+      <p role="status" className="rounded-xl border border-surface-line bg-surface-soft p-4 text-[14px] leading-relaxed text-ink-700">
+        Release notifications are being set up. Please check back soon.
+      </p>
+    );
+  }
+
+  if (submitted) {
+    return (
+      <p role="status" className="rounded-xl border border-signal-positive/30 bg-signal-positiveSoft p-4 text-[14px] text-signal-positive">
+        Thanks. We will email you as soon as it is ready.
+      </p>
+    );
+  }
+
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting.current || !notifyEndpoint) return;
+
+    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    submitting.current = true;
+    setLoading(true);
+    setError("");
+
+    try {
+      await postForm(notifyEndpoint, { email, topic }, "We could not save your request. Please try again later.");
+      setSubmitted(true);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "We could not save your request. Please try again.");
+    } finally {
+      submitting.current = false;
+      setLoading(false);
+    }
+  }
+
+  const inputId = `notify-email-${topic}`;
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-3">
+      <label htmlFor={inputId} className="text-[13.5px] font-semibold text-navy-950">
+        Email
+      </label>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <input
+          id={inputId}
+          name="email"
+          type="email"
+          autoComplete="email"
+          maxLength={254}
+          required
+          placeholder="you@business.com"
+          className="w-full rounded-full border border-surface-line px-4 py-3 text-[15px] text-navy-950 outline-none transition-colors focus:border-teal-500"
+        />
+        <button
+          type="submit"
+          disabled={loading}
+          className="flex shrink-0 items-center justify-center gap-2 rounded-full bg-navy-950 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <Bell className="h-4 w-4" aria-hidden="true" />
+          {loading ? "Saving..." : buttonLabel}
+        </button>
+      </div>
+      {error && (
+        <p role="alert" className="rounded-xl border border-signal-warning/30 bg-signal-warningSoft px-4 py-3 text-[13.5px] text-signal-warning">
+          {error}
+        </p>
+      )}
+    </form>
+  );
+}

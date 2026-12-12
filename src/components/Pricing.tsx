@@ -1,0 +1,280 @@
+"use client";
+
+import { useId, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Check, ChevronDown, Cloud, HardDrive, Minus } from "lucide-react";
+import {
+  annualSavingsMonths,
+  featureMatrix,
+  pricingFaq,
+  pricingPlans,
+  PRICING_CURRENCY,
+} from "../config/pricing";
+import type { BillingPeriod, Deployment, FeatureValue, PricingPlan } from "../config/pricing";
+
+const deploymentOptions: { value: Deployment; label: string; icon: typeof Cloud; description: string }[] = [
+  { value: "LOCAL", label: "Install on my PC", icon: HardDrive, description: "Works offline. Your data stays on your computer." },
+  { value: "CLOUD", label: "Use in the cloud", icon: Cloud, description: "Backup, remote access and multiple branches." },
+];
+
+export default function Pricing() {
+  const [deployment, setDeployment] = useState<Deployment>("LOCAL");
+  const [period, setPeriod] = useState<BillingPeriod>("MONTHLY");
+  const [showMatrix, setShowMatrix] = useState(false);
+  const matrixId = useId();
+
+  const plans = pricingPlans.filter((plan) => plan.deployment === deployment);
+  const activeOption = deploymentOptions.find((option) => option.value === deployment)!;
+
+  return (
+    <section id="pricing" className="bg-white py-20 sm:py-28">
+      <div className="mx-auto max-w-content section-pad">
+        <div className="mx-auto max-w-[46ch] text-center">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-teal-500">Pricing</p>
+          <h2 className="mt-3 font-display text-[32px] font-bold leading-[1.15] tracking-tight text-navy-950 sm:text-[38px]">
+            Simple pricing. Start free.
+          </h2>
+          <p className="mt-4 text-[16px] leading-relaxed text-ink-500">
+            Install MarketChain on your own computer and work offline, or use it in the cloud.
+            Upgrade only when your business needs more.
+          </p>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-4">
+          <div role="radiogroup" aria-label="Where do you want to run MarketChain?" className="inline-flex rounded-full border border-surface-line bg-surface-soft p-1">
+            {deploymentOptions.map(({ value, label, icon: Icon }) => {
+              const selected = value === deployment;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  onClick={() => setDeployment(value)}
+                  className={`flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-semibold transition-colors sm:px-5 ${
+                    selected ? "bg-navy-950 text-white shadow-card" : "text-ink-500 hover:text-navy-950"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-[13.5px] text-ink-500" aria-live="polite">{activeOption.description}</p>
+
+          {deployment === "CLOUD" && (
+            <div role="radiogroup" aria-label="Billing period" className="inline-flex items-center gap-1 text-[13px]">
+              {(["MONTHLY", "ANNUAL"] as const).map((value) => {
+                const selected = value === period;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setPeriod(value)}
+                    className={`rounded-full px-3 py-1.5 font-medium transition-colors ${
+                      selected ? "bg-teal-100 text-navy-950" : "text-ink-500 hover:text-navy-950"
+                    }`}
+                  >
+                    {value === "MONTHLY" ? "Monthly" : "Annual · 2 months free"}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="mx-auto mt-10 grid max-w-[880px] grid-cols-1 gap-6 md:grid-cols-2">
+          {plans.map((plan) => (
+            <PlanCard key={plan.code} plan={plan} period={period} />
+          ))}
+        </div>
+
+        <p className="mt-6 text-center text-[12.5px] text-ink-500">
+          Prices in {PRICING_CURRENCY}. Taxes may apply.
+          {deployment === "LOCAL" && " Community and Pro are the same installer: a license key unlocks Pro features without reinstalling."}
+        </p>
+
+        <div className="mt-14 text-center">
+          <button
+            type="button"
+            aria-expanded={showMatrix}
+            aria-controls={matrixId}
+            onClick={() => setShowMatrix((value) => !value)}
+            className="inline-flex items-center gap-2 rounded-full border border-surface-line px-5 py-2.5 text-[14px] font-semibold text-navy-950 transition-colors hover:border-teal-500"
+          >
+            {showMatrix ? "Hide" : "Compare all"} features
+            <ChevronDown className={`h-4 w-4 transition-transform ${showMatrix ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div id={matrixId} hidden={!showMatrix} className="mt-8">
+          <FeatureMatrix />
+        </div>
+
+        <div className="mx-auto mt-20 max-w-[760px]">
+          <h3 className="text-center font-display text-[24px] font-bold tracking-tight text-navy-950">
+            Pricing questions
+          </h3>
+          <div className="mt-8 divide-y divide-surface-line rounded-xl2 border border-surface-line">
+            {pricingFaq.map(({ question, answer }) => (
+              <details key={question} className="group px-5 py-4 sm:px-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-navy-950 [&::-webkit-details-marker]:hidden">
+                  {question}
+                  <ChevronDown className="h-4 w-4 shrink-0 text-ink-500 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-ink-500">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PlanCard({ plan, period }: { plan: PricingPlan; period: BillingPeriod }) {
+  const featured = Boolean(plan.badge);
+  const savings = annualSavingsMonths(plan);
+
+  return (
+    <article
+      className={`relative flex flex-col rounded-xl2 border bg-white p-6 sm:p-8 ${
+        featured ? "border-teal-500 shadow-panel" : "border-surface-line shadow-card"
+      }`}
+    >
+      {plan.badge && (
+        <span className="absolute -top-3 left-6 rounded-full bg-teal-500 px-3 py-1 text-[12px] font-semibold text-white">
+          {plan.badge}
+        </span>
+      )}
+      <h3 className="font-display text-[20px] font-bold text-navy-950">{plan.name}</h3>
+      <p className="mt-2 min-h-[42px] text-[14px] leading-relaxed text-ink-500">{plan.tagline}</p>
+
+      <div className="mt-6 flex items-baseline gap-1.5">
+        <PriceLabel plan={plan} period={period} />
+      </div>
+      <p className="mt-2 text-[13px] text-ink-500">
+        {plan.priceNote}
+        {plan.billing === "SUBSCRIPTION" && period === "ANNUAL" && savings > 0 && ` · save ${savings} months`}
+      </p>
+
+      <ul className="mt-6 flex-1 space-y-3">
+        {plan.highlights.map((item) => (
+          <li key={item} className="flex gap-3 text-[14px] leading-snug text-ink-700">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-500" aria-hidden="true" />
+            {item}
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-8 space-y-3">
+        <Link
+          href={plan.primaryCta.href}
+          className={`group flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition-colors ${
+            featured
+              ? "bg-teal-500 text-white hover:bg-teal-400"
+              : "bg-navy-950 text-white hover:bg-navy-800"
+          }`}
+        >
+          {plan.primaryCta.label}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
+        {plan.secondaryCta && (
+          <Link
+            href={plan.secondaryCta.href}
+            className="block text-center text-[13.5px] font-medium text-ink-500 underline-offset-4 transition-colors hover:text-navy-950 hover:underline"
+          >
+            {plan.secondaryCta.label}
+          </Link>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function PriceLabel({ plan, period }: { plan: PricingPlan; period: BillingPeriod }) {
+  if (plan.billing === "FREE") {
+    return <span className="font-display text-[40px] font-bold leading-none text-navy-950">$0</span>;
+  }
+  if (plan.billing === "ONE_TIME") {
+    return (
+      <>
+        <span className="font-display text-[40px] font-bold leading-none text-navy-950">${plan.price.oneTime}</span>
+        <span className="text-[14px] text-ink-500">one-time</span>
+      </>
+    );
+  }
+  const annual = period === "ANNUAL";
+  const amount = annual ? plan.price.annual : plan.price.monthly;
+  return (
+    <>
+      <span className="font-display text-[40px] font-bold leading-none text-navy-950">${amount}</span>
+      <span className="text-[14px] text-ink-500">/ location / {annual ? "year" : "month"}</span>
+    </>
+  );
+}
+
+function FeatureMatrix() {
+  return (
+    <div className="overflow-x-auto rounded-xl2 border border-surface-line">
+      <table className="w-full min-w-[720px] border-collapse text-left text-[13.5px]">
+        <caption className="sr-only">Feature comparison of MarketChain editions</caption>
+        <thead>
+          <tr className="bg-surface-soft">
+            <th scope="col" className="px-5 py-4 font-semibold text-ink-500">Feature</th>
+            {pricingPlans.map((plan) => (
+              <th key={plan.code} scope="col" className="px-4 py-4 font-display text-[14px] font-bold text-navy-950">
+                {plan.name}
+                <span className="mt-0.5 block font-body text-[11.5px] font-medium text-ink-500">
+                  {plan.deployment === "LOCAL" ? "Local" : "Cloud"}
+                </span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {featureMatrix.map((group) => (
+          <tbody key={group.title}>
+            <tr>
+              <th scope="colgroup" colSpan={pricingPlans.length + 1} className="border-t border-surface-line bg-white px-5 pb-2 pt-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-teal-500">
+                {group.title}
+              </th>
+            </tr>
+            {group.rows.map((row) => (
+              <tr key={row.label} className="border-t border-surface-line">
+                <th scope="row" className="px-5 py-3 font-medium text-navy-950">{row.label}</th>
+                {pricingPlans.map((plan) => (
+                  <td key={plan.code} className="px-4 py-3 text-ink-700">
+                    <MatrixValue value={row.values[plan.code]} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  );
+}
+
+function MatrixValue({ value }: { value: FeatureValue }) {
+  if (value === true) {
+    return (
+      <>
+        <Check className="h-4 w-4 text-teal-500" aria-hidden="true" />
+        <span className="sr-only">Included</span>
+      </>
+    );
+  }
+  if (value === false) {
+    return (
+      <>
+        <Minus className="h-4 w-4 text-ink-300" aria-hidden="true" />
+        <span className="sr-only">Not included</span>
+      </>
+    );
+  }
+  return <>{value}</>;
+}

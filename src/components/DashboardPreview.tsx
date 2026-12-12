@@ -365,8 +365,8 @@ function RevenueChart({
       >
         <defs>
           <linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0EA5A0" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#0EA5A0" stopOpacity="0" />
+            <stop offset="0%" style={{ stopColor: "rgb(var(--color-teal-500))" }} stopOpacity="0.22" />
+            <stop offset="100%" style={{ stopColor: "rgb(var(--color-teal-500))" }} stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
@@ -391,11 +391,10 @@ function RevenueChart({
         <path
           d={linePath}
           fill="none"
-          stroke="#0EA5A0"
           strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className={`transition-all duration-700 ease-out ${
+          className={`stroke-teal-500 transition-all duration-700 ease-out ${
             animate ? "animate-draw" : ""
           }`}
           style={{ ["--line-length" as string]: 480 }}
@@ -406,8 +405,7 @@ function RevenueChart({
             cx={x}
             cy={y}
             r="2.5"
-            fill="#0EA5A0"
-            className="transition-all duration-700 ease-out"
+            className="fill-teal-500 transition-all duration-700 ease-out"
           >
             <title>{`${monthLabels[i]} sales: $${Math.round(points[i] * revenuePerChartPoint).toLocaleString("en-US")}`}</title>
           </circle>

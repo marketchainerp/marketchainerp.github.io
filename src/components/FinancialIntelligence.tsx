@@ -44,7 +44,7 @@ export default function FinancialIntelligence() {
             <div className="mt-4 space-y-4">
               {insights.map((text) => (
                 <div key={text} className="flex gap-3 border-t border-white/10 pt-4 first:border-0 first:pt-0">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-400" />
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-300" />
                   <p className="text-[13.5px] leading-relaxed text-ink-300">
                     {text}
                   </p>

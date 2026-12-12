@@ -68,7 +68,7 @@ export default function Differentiator() {
             <div className="mt-5 grid grid-cols-1 gap-2 border-t border-white/10 pt-5 sm:grid-cols-2">
               {questions.map((q) => (
                 <div key={q} className="flex items-start gap-2">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-400" />
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-300" />
                   <p className="text-[13px] leading-snug text-white/90">{q}</p>
                 </div>
               ))}

@@ -4,7 +4,9 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, Facebook, Mail, MessageCircle, Send } from "lucide-react";
+import BrandLogo from "./BrandLogo";
 import ThemeToggle from "./ThemeToggle";
+import { demoRequestEndpoint, postForm } from "../config/forms";
 
 export type DemoContactMethod = {
   kind: "messenger" | "telegram" | "whatsapp" | "email";
@@ -19,7 +21,8 @@ const contactDetails = {
   email: { label: "Email", icon: Mail },
 };
 
-export default function GuidedDemoRequestForm({ available, contacts }: { available: boolean; contacts: DemoContactMethod[] }) {
+export default function GuidedDemoRequestForm({ contacts }: { contacts: DemoContactMethod[] }) {
+  const available = Boolean(demoRequestEndpoint);
   const hasActiveContact = contacts.some((contact) => Boolean(contact.href));
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -39,20 +42,18 @@ export default function GuidedDemoRequestForm({ available, contacts }: { availab
       message: String(data.get("message") ?? "").trim(),
     };
 
+    if (!payload.name || !payload.businessName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      setError("Enter your name, a valid email, and business name.");
+      return;
+    }
+    if (!demoRequestEndpoint) return;
+
     submitting.current = true;
     setLoading(true);
     setError("");
 
     try {
-      const response = await fetch("/api/demo-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        throw new Error(body.error || "We could not send your request. Please try again.");
-      }
+      await postForm(demoRequestEndpoint, payload, "We could not send your request. Please try again later.");
       setSubmitted(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "We could not send your request. Please try again.");
@@ -66,9 +67,8 @@ export default function GuidedDemoRequestForm({ available, contacts }: { availab
     <main className="min-h-screen bg-surface-soft">
       <div className="mx-auto flex min-h-screen max-w-content flex-col section-pad py-6 sm:py-8">
         <header className="flex items-center justify-between">
-          <Link href="/" className="flex items-baseline gap-2">
-            <span className="font-display text-[19px] font-bold tracking-tight text-navy-950">MarketChain</span>
-            <span className="font-body text-xs font-medium text-teal-500">ERP</span>
+          <Link href="/" className="flex shrink-0 items-center" aria-label="MarketChain home">
+            <BrandLogo className="h-9 w-auto sm:h-10" priority />
           </Link>
           <div className="flex items-center gap-3">
             <ThemeToggle />
