@@ -18,6 +18,7 @@ const columns: { key: ColumnKey; links: { key: LinkKey; href: string }[] }[] = [
       { key: "reports", href: "/#reports" },
       { key: "features", href: "/#features" },
       { key: "pricing", href: "/#pricing" },
+      { key: "posPackages", href: "/pos-packages" },
       { key: "download", href: "/download" },
       { key: "proLicense", href: "/license/buy" },
     ],
