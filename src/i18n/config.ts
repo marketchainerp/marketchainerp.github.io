@@ -25,6 +25,7 @@ export const localizedPaths = new Set<string>([
   "/download",
   "/license/buy",
   "/request-demo",
+  "/pos-packages",
   "/signup",
   "/onboarding/business",
   "/onboarding/business-type",

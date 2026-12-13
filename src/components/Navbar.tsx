@@ -13,9 +13,9 @@ import { getDictionary } from "../i18n/dictionaries";
 const links = [
   { key: "product", href: "#product" },
   { key: "intelligence", href: "#intelligence" },
-  { key: "reports", href: "#reports" },
   { key: "features", href: "#features" },
   { key: "pricing", href: "#pricing" },
+  { key: "posPackages", href: "/pos-packages" },
   { key: "download", href: "/download" },
 ] as const;
 
@@ -23,8 +23,14 @@ export default function Navbar({
   onboarding = false,
   locale = "en",
   allowLanguageSwitch = !onboarding,
+  isHome = !onboarding,
+  current,
 }: {
   onboarding?: boolean;
+  /** False on pages other than the home page: section links then lead back to the home page. */
+  isHome?: boolean;
+  /** Link to mark as the current page. */
+  current?: (typeof links)[number]["key"];
   locale?: Locale;
   /** Off on onboarding steps after signup: switching reloads the page and drops the in-memory password. */
   allowLanguageSwitch?: boolean;
@@ -34,7 +40,7 @@ export default function Navbar({
   const t = getDictionary(locale);
   const home = localeHref(locale, "/");
   const navHref = (href: string) =>
-    onboarding && href.startsWith("#") ? `${home}${href}` : localeHref(locale, href);
+    !isHome && href.startsWith("#") ? `${home}${href}` : localeHref(locale, href);
   const themeLabels = { light: t.theme.switchToLight, dark: t.theme.switchToDark };
 
   useEffect(() => {
@@ -53,7 +59,7 @@ export default function Navbar({
       }`}
     >
       <nav className="mx-auto flex max-w-content items-center justify-between section-pad py-4">
-        <a href={onboarding ? home : "#top"} className="flex shrink-0 items-center" aria-label={t.common.homeAria}>
+        <a href={isHome ? "#top" : home} className="flex shrink-0 items-center" aria-label={t.common.homeAria}>
           <BrandLogo className="h-9 w-auto sm:h-10" priority />
         </a>
 
@@ -62,7 +68,10 @@ export default function Navbar({
             <a
               key={link.key}
               href={navHref(link.href)}
-              className="text-[14.5px] font-medium text-ink-700 transition-colors hover:text-navy-950"
+              aria-current={current === link.key ? "page" : undefined}
+              className={`text-[14.5px] font-medium transition-colors hover:text-navy-950 ${
+                current === link.key ? "text-navy-950" : "text-ink-700"
+              }`}
             >
               {t.nav.links[link.key]}
             </a>
@@ -115,6 +124,7 @@ export default function Navbar({
               <a
                 key={link.key}
                 href={navHref(link.href)}
+                aria-current={current === link.key ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className="text-[15px] font-medium text-ink-700"
               >

@@ -36,6 +36,7 @@ const en = {
       reports: "Reports",
       features: "Features",
       pricing: "Pricing",
+      posPackages: "POS Packages",
       download: "Download",
     },
     backToSite: "Back to site",
@@ -497,9 +498,15 @@ const en = {
         "Create your MarketChain account and set up your business in minutes. Try POS, inventory, purchasing and reports in the cloud, or explore with demo data.",
     },
     onboarding: { title: "Set up your business" },
+    posPackages: {
+      title: "POS Packages — Hardware and Software for Shops in Cambodia",
+      socialTitle: "MarketChain POS packages — hardware + software",
+      description:
+        "Affordable MarketChain POS packages with receipt printer, cash drawer, scanner and touch POS. Free Community software or a one-time Pro License. Delivery to Phnom Penh and provinces.",
+    },
   },
 
-  breadcrumbs: { home: "Home", download: "Download", proLicense: "Pro License" },
+  breadcrumbs: { home: "Home", download: "Download", proLicense: "Pro License", posPackages: "POS Packages" },
 
   standalone: { backToPricing: "Back to pricing", backToSite: "Back to site" },
 
@@ -717,6 +724,74 @@ const en = {
     previewText: {} as Record<string, string>,
   },
 
+  posPackages: {
+    eyebrow: "POS Packages",
+    title: "Everything you need to start selling",
+    subtitle:
+      "Hardware and MarketChain software in one package, set up and ready to sell. Start small and add more devices as your business grows.",
+    heroImageAlt: "Dual-screen POS terminal",
+    choose: "Choose a package",
+    hardwareFrom: "Hardware from",
+    priceNote: "Final price depends on the models in stock.",
+    included: "Included hardware",
+    softwareLabel: "Software",
+    softwareValue: "Community (free) or Pro License (+{price} one-time)",
+    recommended: "Recommended",
+    ask: "Ask about this package",
+    packages: {
+      STARTER_KIT: {
+        name: "Starter Kit",
+        fit: "Shops that already have a laptop or PC",
+        description: "Turn the computer you own into a full checkout. Pay only for the devices you are missing.",
+      },
+      SHOP: {
+        name: "Shop Package",
+        fit: "Shops starting without a computer",
+        description: "A complete checkout counter: touch POS, receipt printer, cash drawer and scanner.",
+      },
+      MART: {
+        name: "Mart Package",
+        fit: "Busy mini-marts and restaurants",
+        description: "A dual-screen counter with a customer display, fast QR scanning and shelf labels.",
+      },
+    },
+    hardware: {
+      touchPos: "15.6\" touch POS terminal",
+      dualScreenPos: "Dual-screen POS with customer display",
+      receiptPrinter: "80mm receipt printer",
+      cashDrawer: "Cash drawer",
+      barcodeScanner: "Barcode scanner",
+      qrScanner: "2D / QR code scanner",
+      labelPrinter: "Barcode label printer",
+    },
+    ownDevice: {
+      title: "Already have a computer?",
+      text: "Start with $0 hardware. Install the free Community Edition on your Windows or Mac computer and add devices later.",
+      cta: "Download free",
+    },
+    software: {
+      title: "Choose your software",
+      subtitle: "Every package works with both editions. Start free and upgrade with a license key. Your data stays.",
+      community: { name: "Community Edition", price: "Free", text: "POS, sales, inventory and basic reports for one shop.", cta: "Download" },
+      pro: { name: "Pro License", price: "{price} one-time", text: "Every feature offline: full reports, intelligence and multiple terminals.", cta: "See Pro License" },
+    },
+    services: {
+      title: "We deliver and help you set up",
+      items: {
+        delivery: { title: "Delivery nationwide", text: "Delivery to Phnom Penh and all provinces." },
+        setup: { title: "Setup help", text: "We install MarketChain and connect your printer, drawer and scanner." },
+        training: { title: "Staff training", text: "Learn to sell, receive stock and read reports in one session." },
+        support: { title: "Local support", text: "Get help in Khmer or English when you need it." },
+      },
+    },
+    cta: {
+      title: "Not sure which package fits?",
+      text: "Tell us about your shop and we will recommend the right setup.",
+      contact: "Talk to us",
+      pricing: "See software pricing",
+    },
+  },
+
   cta: {
     title: "Know your business. Decide with confidence.",
     subtitle: "Bring sales, purchasing, inventory, and financial information together with MarketChain ERP.",
@@ -734,6 +809,7 @@ const en = {
       reports: "Reports",
       features: "Features",
       pricing: "Pricing",
+      posPackages: "POS Packages",
       download: "Download",
       proLicense: "Pro License",
       company: "Company",
