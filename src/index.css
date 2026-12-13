@@ -117,6 +117,15 @@
     max-width: 64ch;
   }
 
+  /* Small Khmer text is hard to read at English sizes: enlarge the two smallest sizes. */
+  html[lang="km"] .text-\[13px\] {
+    font-size: 1.125rem;
+  }
+
+  html[lang="km"] .text-\[11px\] {
+    font-size: 0.875rem;
+  }
+
   /* Brand-blue text needs the lighter tint on dark surfaces. */
   .dark .text-teal-500 {
     color: rgb(var(--color-teal-400));
