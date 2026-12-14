@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl, languageAlternates } from "../config/site";
+import { DOC_SLUGS } from "../content/docs/slugs";
 import { localeHref } from "../i18n/config";
 
 export const dynamic = "force-static";
@@ -11,6 +12,8 @@ const pages: { path: string; priority: number; changeFrequency: "weekly" | "mont
   { path: "/license/buy/", priority: 0.7, changeFrequency: "monthly" },
   { path: "/request-demo/", priority: 0.6, changeFrequency: "monthly" },
   { path: "/signup/", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/docs/", priority: 0.8, changeFrequency: "weekly" },
+  ...DOC_SLUGS.map((slug) => ({ path: `/docs/${slug}/`, priority: 0.7, changeFrequency: "monthly" as const })),
 ];
 
 function absoluteLanguages(path: string) {

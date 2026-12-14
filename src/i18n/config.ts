@@ -1,3 +1,5 @@
+import { DOC_SLUGS } from "../content/docs/slugs";
+
 /**
  * Locale configuration for the landing site.
  *
@@ -22,6 +24,8 @@ export const localeMeta: Record<Locale, { label: string; htmlLang: string; ogLoc
  */
 export const localizedPaths = new Set<string>([
   "/",
+  "/docs",
+  ...DOC_SLUGS.map((slug) => `/docs/${slug}`),
   "/download",
   "/license/buy",
   "/request-demo",
