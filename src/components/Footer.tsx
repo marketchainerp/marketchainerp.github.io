@@ -15,12 +15,10 @@ const columns: { key: ColumnKey; links: { key: LinkKey; href: string }[] }[] = [
     links: [
       { key: "product", href: "/#product" },
       { key: "intelligence", href: "/#intelligence" },
-      { key: "reports", href: "/#reports" },
       { key: "features", href: "/#features" },
       { key: "pricing", href: "/#pricing" },
       { key: "posPackages", href: "/pos-packages" },
-      { key: "download", href: "/download" },
-      { key: "proLicense", href: "/license/buy" },
+      { key: "docs", href: "/docs" },
     ],
   },
   {

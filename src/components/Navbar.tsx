@@ -16,7 +16,7 @@ const links = [
   { key: "features", href: "#features" },
   { key: "pricing", href: "#pricing" },
   { key: "posPackages", href: "/pos-packages" },
-  { key: "download", href: "/download" },
+  { key: "docs", href: "/docs" },
 ] as const;
 
 export default function Navbar({

@@ -37,7 +37,7 @@ const en = {
       features: "Features",
       pricing: "Pricing",
       posPackages: "POS Packages",
-      download: "Download",
+      docs: "Guides",
     },
     backToSite: "Back to site",
     signIn: "Sign in",
@@ -498,6 +498,12 @@ const en = {
         "Create your MarketChain account and set up your business in minutes. Try POS, inventory, purchasing and reports in the cloud, or explore with demo data.",
     },
     onboarding: { title: "Set up your business" },
+    docs: {
+      title: "Setup Guides — Get Started with MarketChain POS & ERP",
+      socialTitle: "MarketChain setup guides for cafés, phone shops, fashion and mini-marts",
+      description:
+        "Step-by-step guides to set up MarketChain for your business: store settings, items, stock, KHQR payments and printers, plus guides for cafés, phone shops, fashion and mini-marts.",
+    },
     posPackages: {
       title: "POS Packages — Hardware and Software for Shops in Cambodia",
       socialTitle: "MarketChain POS packages — hardware + software",
@@ -506,7 +512,39 @@ const en = {
     },
   },
 
-  breadcrumbs: { home: "Home", download: "Download", proLicense: "Pro License", posPackages: "POS Packages" },
+  breadcrumbs: { home: "Home", download: "Download", proLicense: "Pro License", posPackages: "POS Packages", docs: "Guides" },
+
+  docs: {
+    eyebrow: "Setup guides",
+    title: "Set up MarketChain for your business",
+    subtitle:
+      "Start with the steps every business needs, then follow the guide for your type of shop: what to switch on, what to enter, and in which order.",
+    startHere: "Start here",
+    playbooksTitle: "Guides by business type",
+    playbooksSubtitle: "Only what is different for your shop. Finish Getting started first.",
+    minutes: "{minutes} min read",
+    forLabel: "For",
+    readGuide: "Read the guide",
+    otherTypesTitle: "Don't see your business?",
+    otherTypesText:
+      "Pharmacies, hardware and auto-parts stores follow Getting started and the Mini-mart guide. More guides are on the way.",
+    edition: { desktop: "Desktop app", cloud: "Cloud" },
+    editionNote: "Sections marked **Desktop app** are for the MarketChain desktop app, which works offline on your own computer.",
+    menuNote: "",
+    onThisPage: "On this page",
+    allGuides: "All guides",
+    nextGuide: "Next guide",
+    where: "Where",
+    tip: "Tip",
+    warning: "Important",
+    screenshotSoon: "Screenshot coming soon",
+    screenshotTodo: "Screenshot placeholder",
+    helpTitle: "Need a hand with setup?",
+    helpText: "Our team can walk you through MarketChain for your business.",
+    helpCta: "Request a guided demo",
+    downloadCta: "Download the desktop app",
+  },
+
 
   standalone: { backToPricing: "Back to pricing", backToSite: "Back to site" },
 
@@ -806,12 +844,10 @@ const en = {
     links: {
       product: "Product",
       intelligence: "Intelligence",
-      reports: "Reports",
       features: "Features",
       pricing: "Pricing",
       posPackages: "POS Packages",
-      download: "Download",
-      proLicense: "Pro License",
+      docs: "Guides",
       company: "Company",
       contact: "Contact",
       privacy: "Privacy",
