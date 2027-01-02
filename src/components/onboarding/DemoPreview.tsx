@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { demoPreviewByBusinessType, unavailableDemoPreview } from "../../config/business-type-preview";
 import { onboardingErrorMessage, registerWorkspace } from "../../services/onboarding-api";
+import { onboardingErrorType, trackEvent } from "../../lib/analytics";
 import { localeHref } from "../../i18n/config";
 import { getDictionary, translateText } from "../../i18n/dictionaries";
 import { useLocale } from "../../i18n/useLocale";
@@ -62,9 +63,11 @@ export default function DemoPreview() {
       });
       if (!result.client?.id) throw new Error(dictionary.incompleteResponse);
       setDemoReady(result.demo?.status === "READY");
+      trackEvent("sign_up", { method: "email", business_type: state.businessType, experience: "DEMO" });
       clearCredentials();
       setCompleted(true);
     } catch (err) {
+      trackEvent("onboarding_error", { step: "create_demo", error_type: onboardingErrorType(err) });
       setError(onboardingErrorMessage(err, dictionary.api, t.createFailed));
     } finally {
       submitting.current = false;

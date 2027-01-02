@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Cloud, PlayCircle } from "lucide-react";
+import { Cloud, PlayCircle, Smartphone } from "lucide-react";
 import CommunityDownloadButton from "./CommunityDownloadButton";
 import DashboardPreview from "./DashboardPreview";
 import { localeHref } from "../i18n/config";
@@ -42,13 +42,16 @@ export default function Hero({ locale }: { locale: Locale }) {
               {t.subtitle}
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <CommunityDownloadButton locale={locale} />
               <Link
-                href={localeHref(locale, "/signup?experience=DEMO")}
-                className="rounded-full border border-white/40 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
+                href={localeHref(locale, "/download#phone")}
+                data-cta="hero"
+                data-cta-name="phone_app"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-white/10"
               >
-                {t.tryDemo}
+                <Smartphone className="h-5 w-5" aria-hidden="true" />
+                {t.phoneApp}
               </Link>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -61,6 +64,7 @@ export default function Hero({ locale }: { locale: Locale }) {
               </a>
               <Link
                 href={localeHref(locale, "/signup")}
+                data-cta="hero"
                 className="inline-flex items-center gap-2 text-[14px] font-medium text-white/85 transition-colors hover:text-white"
               >
                 <Cloud className="h-5 w-5" />

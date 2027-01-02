@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, HardDrive, KeyRound, ShieldCheck, WifiOff } from "lucide-react";
 import JsonLd from "../JsonLd";
 import NotifyForm from "../NotifyForm";
+import PhoneAppCard from "../PhoneAppCard";
 import PlatformDownloads from "../PlatformDownloads";
 import StandalonePage, { SectionCard } from "../StandalonePage";
 import { platformDownloads, releasesUrl } from "../../config/downloads";
@@ -49,6 +50,7 @@ export default function DownloadPage({ locale }: { locale: Locale }) {
 
           <div className="mt-8 space-y-5">
             <PlatformDownloads />
+            <PhoneAppCard locale={locale} />
             {anyPublished ? (
               <p className="flex items-center gap-2 text-[13px] text-ink-500">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-teal-500" aria-hidden="true" />
@@ -109,14 +111,14 @@ export default function DownloadPage({ locale }: { locale: Locale }) {
 
         <SectionCard className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="font-display text-[18px] font-bold text-navy-950">{t.proTitle}</h2>
-            <p className="mt-1 text-[14px] text-ink-500">{t.proText}</p>
+            <h2 className="font-display text-[18px] font-bold text-navy-950">{t.moreTitle}</h2>
+            <p className="mt-1 text-[14px] text-ink-500">{t.moreText}</p>
           </div>
           <Link
             href={localeHref(locale, "/license/buy")}
             className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-surface-line px-5 py-2.5 text-[14px] font-semibold text-navy-950 transition-colors hover:border-teal-500"
           >
-            {t.proCta}
+            {t.moreCta}
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
         </SectionCard>

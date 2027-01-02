@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import ThemeScript from "./ThemeScript";
+import GoogleAnalytics from "./GoogleAnalytics";
 import { OnboardingCredentialsProvider } from "./onboarding/OnboardingCredentialsProvider";
 import { site, siteUrl } from "../config/site";
 import { localeMeta } from "../i18n/config";
@@ -65,6 +66,7 @@ export default function RootDocument({
       <body>
         <ThemeScript />
         <OnboardingCredentialsProvider>{children}</OnboardingCredentialsProvider>
+        <GoogleAnalytics />
       </body>
     </html>
   );

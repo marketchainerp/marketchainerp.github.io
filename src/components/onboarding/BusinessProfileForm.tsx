@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import OnboardingNavigation from "./OnboardingNavigation";
 import { useOnboardingState } from "./useOnboardingState";
+import { trackEvent } from "../../lib/analytics";
 import { localeHref } from "../../i18n/config";
 import { getDictionary } from "../../i18n/dictionaries";
 import { useLocale } from "../../i18n/useLocale";
@@ -32,6 +33,7 @@ export default function BusinessProfileForm() {
     }
 
     updateState({ businessName });
+    trackEvent("onboarding_step", { step: "business_name" });
     router.push(localeHref(locale, "/onboarding/business-type"));
   }
 

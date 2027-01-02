@@ -23,6 +23,7 @@ export default function CTA({ locale }: { locale: Locale }) {
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Link
             href={localeHref(locale, "/signup")}
+            data-cta="cta_section"
             className="group flex items-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-teal-400"
           >
             {t.startFree}
@@ -30,6 +31,7 @@ export default function CTA({ locale }: { locale: Locale }) {
           </Link>
           <Link
             href={localeHref(locale, "/request-demo")}
+            data-cta="cta_section"
             className="rounded-full border border-white/15 px-6 py-3 text-[15px] font-medium text-white transition-colors hover:bg-white/5"
           >
             {t.guidedDemo}

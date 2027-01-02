@@ -9,6 +9,7 @@ import {
   onboardingErrorMessage,
   type SignupProvider,
 } from "../../services/onboarding-api";
+import { trackEvent } from "../../lib/analytics";
 import { localeHref } from "../../i18n/config";
 import { getDictionary } from "../../i18n/dictionaries";
 import { useLocale } from "../../i18n/useLocale";
@@ -79,6 +80,7 @@ export default function SignupForm({ demoIntent = false }: { demoIntent?: boolea
 
     setError("");
     setCredentials({ email: normalizedEmail, password });
+    trackEvent("onboarding_step", { step: "account" });
     if (demoIntent) saveOnboardingState({ startingExperience: "DEMO" });
     router.push(localeHref(locale, "/onboarding/business"));
   }

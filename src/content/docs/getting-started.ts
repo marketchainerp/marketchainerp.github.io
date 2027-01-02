@@ -31,6 +31,7 @@ const gettingStarted: DocGuide = {
           },
           { type: "image", id: "setup-business-type", alt: "Choosing a business type during first-run setup", capture: "First-run setup, on the Business type step, with the list open." },
           { type: "tip", text: "Not sure yet? Try with demo data first. It fills the store with sample items for your business type so you can explore safely." },
+          { type: "plan", text: "Free has three demo stores: Clothes Shop, Mini-Mart and Phone Accessories. **Starter** has them all." },
         ],
       },
       {
@@ -39,6 +40,7 @@ const gettingStarted: DocGuide = {
         blocks: [
           { type: "path", text: "System Setting › General" },
           { type: "p", text: "Add your store name, address, phone number and logo. They are printed at the top of every receipt, so check them carefully." },
+          { type: "plan", text: "Free prints your shop name on receipts. Your logo prints from **Starter**." },
           { type: "image", id: "settings-general", alt: "Store details in System Setting, General tab", capture: "System Setting › General with the company information filled in." },
         ],
       },
@@ -60,6 +62,7 @@ const gettingStarted: DocGuide = {
         blocks: [
           { type: "path", text: "System Setting › Store Features" },
           { type: "p", text: "Each switch shows or hides a feature in the whole app. Your business type already turned on the usual ones. Turn off what you do not use, so screens stay simple for your staff." },
+          { type: "plan", text: "A feature marked **Starter** or **Standard** works after you upgrade to that plan. Your switches are kept." },
           { type: "image", id: "settings-store-features", alt: "Store Features switches", capture: "System Setting › Store Features, showing the Items and Sales & POS switches." },
         ],
       },
@@ -79,6 +82,7 @@ const gettingStarted: DocGuide = {
               "**Item Option:** sizes and colours for items sold in variants, such as S / M / L.",
             ],
           },
+          { type: "plan", text: "Free has up to 3 units. **Starter** has no limit. Sizes and colours as variants need **Standard**." },
           { type: "image", id: "settings-items-management", alt: "Items Management settings", capture: "System Setting › Modules › Items Management with the list of entries." },
         ],
       },
@@ -100,11 +104,13 @@ const gettingStarted: DocGuide = {
           },
           { type: "image", id: "item-form", alt: "New item form", capture: "Inventory › Items › New Item, with name, category, unit, barcode and price filled in." },
           { type: "tip", text: "Start with your 20 best-selling items so you can open the shop sooner. Add the rest during quiet hours." },
+          { type: "plan", text: "Service items need **Standard**." },
         ],
       },
       {
         id: "opening-stock",
         title: "7. Enter your opening stock",
+        plan: "STARTER",
         blocks: [
           { type: "path", text: "Inventory › Stock Movement › Stock In" },
           { type: "p", text: "Count what is on your shelves and record it as one Stock In. Add each item with its quantity and cost, then choose **Submit All Items**." },
@@ -115,6 +121,7 @@ const gettingStarted: DocGuide = {
       {
         id: "prices",
         title: "8. Check your prices",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "Inventory › Pricing Management" },
           { type: "p", text: "See every item's cost, selling price and profit in one list, and correct prices without opening each item." },
@@ -125,9 +132,11 @@ const gettingStarted: DocGuide = {
         id: "khqr",
         title: "9. Accept KHQR payments",
         edition: "desktop",
+        plan: "STARTER",
         blocks: [
           { type: "path", text: "System Setting › Bakong Integration" },
           { type: "p", text: "Add the bank account that receives your Bakong KHQR payments. The POS then shows a QR code customers scan with any Cambodian banking app." },
+          { type: "plan", text: "Free takes cash. If you set up a bank before, it keeps working: the customer scans your bank's QR picture and types the amount." },
           { type: "image", id: "settings-bakong", alt: "Bakong Integration settings", capture: "System Setting › Bakong Integration with one receiving bank added." },
         ],
       },
@@ -145,15 +154,18 @@ const gettingStarted: DocGuide = {
               "Choose the printer, print a test page, and turn on silent printing to print without a dialog.",
             ],
           },
+          { type: "plan", text: "Opening the cash drawer and Sales › New Sale need **Starter**." },
           { type: "image", id: "pos-printer-setting", alt: "Receipt printer settings", capture: "POS, profile menu › Printer Setting with a printer chosen and the test print button." },
         ],
       },
       {
         id: "staff",
         title: "11. Add your staff",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "User Management" },
           { type: "p", text: "Give every cashier their own account, so each sale and shift shows who made it. Never share the administrator password." },
+          { type: "plan", text: "Free and Starter work with one account." },
           { type: "image", id: "user-management", alt: "User Management list", capture: "User Management with an administrator and two cashier accounts." },
         ],
       },
@@ -212,6 +224,7 @@ const gettingStarted: DocGuide = {
           },
           { type: "image", id: "setup-business-type", alt: "ការជ្រើសរើសប្រភេទអាជីវកម្ម ពេលរៀបចំលើកដំបូង", capture: "First-run setup, on the Business type step, with the list open." },
           { type: "tip", text: "មិនទាន់ប្រាកដ? សាកល្បងជាមួយទិន្នន័យគំរូ (demo data) ជាមុនសិន។ វាបំពេញហាងដោយទំនិញគំរូតាមប្រភេទអាជីវកម្មរបស់អ្នក ដើម្បីឱ្យអ្នកសាកល្បងដោយគ្មានហានិភ័យ។" },
+          { type: "plan", text: "Free មានហាងគំរូបី៖ Clothes Shop, Mini-Mart និង Phone Accessories។ **Starter** មានទាំងអស់។" },
         ],
       },
       {
@@ -220,6 +233,7 @@ const gettingStarted: DocGuide = {
         blocks: [
           { type: "path", text: "System Setting › General" },
           { type: "p", text: "បញ្ចូលឈ្មោះហាង អាសយដ្ឋាន លេខទូរស័ព្ទ និងឡូហ្គោ។ ព័ត៌មានទាំងនេះត្រូវបានព្រីននៅខាងលើវិក្កយបត្រគ្រប់សន្លឹក ដូច្នេះសូមពិនិត្យឱ្យបានត្រឹមត្រូវ។" },
+          { type: "plan", text: "Free ព្រីនឈ្មោះហាងលើវិក្កយបត្រ។ ឡូហ្គោព្រីនចាប់ពី **Starter**។" },
           { type: "image", id: "settings-general", alt: "ព័ត៌មានហាង នៅក្នុង System Setting ផ្ទាំង General", capture: "System Setting › General with the company information filled in." },
         ],
       },
@@ -241,6 +255,7 @@ const gettingStarted: DocGuide = {
         blocks: [
           { type: "path", text: "System Setting › Store Features" },
           { type: "p", text: "កុងតាក់នីមួយៗបង្ហាញ ឬលាក់មុខងារមួយនៅទូទាំងកម្មវិធី។ ប្រភេទអាជីវកម្មរបស់អ្នកបានបើកមុខងារដែលប្រើញឹកញាប់រួចហើយ។ សូមបិទមុខងារដែលអ្នកមិនប្រើ ដើម្បីឱ្យអេក្រង់សាមញ្ញសម្រាប់បុគ្គលិក។" },
+          { type: "plan", text: "មុខងារដែលមានស្លាក **Starter** ឬ **Standard** ដំណើរការនៅពេលអ្នកដំឡើងទៅគម្រោងនោះ។ ការបើកបិទរបស់អ្នកត្រូវបានរក្សាទុក។" },
           { type: "image", id: "settings-store-features", alt: "កុងតាក់ Store Features", capture: "System Setting › Store Features, showing the Items and Sales & POS switches." },
         ],
       },
@@ -260,6 +275,7 @@ const gettingStarted: DocGuide = {
               "**Item Option (ជម្រើសទំនិញ)៖** ទំហំ និងពណ៌សម្រាប់ទំនិញដែលលក់ជាប្រភេទផ្សេងៗ ដូចជា S / M / L។",
             ],
           },
+          { type: "plan", text: "Free មានឯកតារហូតដល់ 3។ **Starter** មិនកំណត់ចំនួន។ ទំហំ និងពណ៌ជាជម្រើសទំនិញ ត្រូវការ **Standard**។" },
           { type: "image", id: "settings-items-management", alt: "ការកំណត់ Items Management", capture: "System Setting › Modules › Items Management with the list of entries." },
         ],
       },
@@ -281,11 +297,13 @@ const gettingStarted: DocGuide = {
           },
           { type: "image", id: "item-form", alt: "ទម្រង់បញ្ចូលទំនិញថ្មី", capture: "Inventory › Items › New Item, with name, category, unit, barcode and price filled in." },
           { type: "tip", text: "ចាប់ផ្តើមជាមួយទំនិញលក់ដាច់ជាងគេ ២០ មុខ ដើម្បីឱ្យអ្នកបើកហាងបានលឿន។ បញ្ចូលទំនិញផ្សេងទៀតនៅពេលទំនេរ។" },
+          { type: "plan", text: "ទំនិញប្រភេទ Service ត្រូវការ **Standard**។" },
         ],
       },
       {
         id: "opening-stock",
         title: "៧. បញ្ចូលស្តុកដំបូង",
+        plan: "STARTER",
         blocks: [
           { type: "path", text: "Inventory › Stock Movement › Stock In" },
           { type: "p", text: "រាប់ទំនិញនៅលើធ្នើរបស់អ្នក ហើយកត់ត្រាជា Stock In មួយ។ បន្ថែមទំនិញនីមួយៗជាមួយបរិមាណ និងថ្លៃដើម រួចចុច **Submit All Items**។" },
@@ -296,6 +314,7 @@ const gettingStarted: DocGuide = {
       {
         id: "prices",
         title: "៨. ពិនិត្យតម្លៃ",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "Inventory › Pricing Management" },
           { type: "p", text: "មើលថ្លៃដើម តម្លៃលក់ និងប្រាក់ចំណេញរបស់ទំនិញទាំងអស់នៅក្នុងបញ្ជីតែមួយ ហើយកែតម្លៃដោយមិនចាំបាច់បើកទំនិញម្តងមួយៗ។" },
@@ -306,9 +325,11 @@ const gettingStarted: DocGuide = {
         id: "khqr",
         title: "៩. ទទួលការទូទាត់តាម KHQR",
         edition: "desktop",
+        plan: "STARTER",
         blocks: [
           { type: "path", text: "System Setting › Bakong Integration" },
           { type: "p", text: "បន្ថែមគណនីធនាគារដែលទទួលប្រាក់តាម Bakong KHQR។ បន្ទាប់មក POS នឹងបង្ហាញ QR កូដ ដែលអតិថិជនអាចស្កេនដោយកម្មវិធីធនាគារណាមួយនៅកម្ពុជា។" },
+          { type: "plan", text: "Free ទទួលតែសាច់ប្រាក់។ បើអ្នកបានបន្ថែមធនាគារពីមុន វានៅតែប្រើបាន៖ អតិថិជនស្កេនរូប QR របស់ធនាគារ រួចវាយបញ្ចូលចំនួនទឹកប្រាក់។" },
           { type: "image", id: "settings-bakong", alt: "ការកំណត់ Bakong Integration", capture: "System Setting › Bakong Integration with one receiving bank added." },
         ],
       },
@@ -326,15 +347,18 @@ const gettingStarted: DocGuide = {
               "ជ្រើសរើសម៉ាស៊ីនព្រីន ព្រីនសាកល្បង ហើយបើក Silent printing ដើម្បីព្រីនដោយមិនបង្ហាញផ្ទាំងសួរ។",
             ],
           },
+          { type: "plan", text: "ការបើកថតលុយ និង Sales › New Sale ត្រូវការ **Starter**។" },
           { type: "image", id: "pos-printer-setting", alt: "ការកំណត់ម៉ាស៊ីនព្រីនវិក្កយបត្រ", capture: "POS, profile menu › Printer Setting with a printer chosen and the test print button." },
         ],
       },
       {
         id: "staff",
         title: "១១. បន្ថែមបុគ្គលិក",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "User Management" },
           { type: "p", text: "ផ្តល់គណនីផ្ទាល់ខ្លួនដល់អ្នកគិតលុយម្នាក់ៗ ដើម្បីឱ្យការលក់ និងវេននីមួយៗបង្ហាញថាអ្នកណាជាអ្នកធ្វើ។ កុំចែករំលែកពាក្យសម្ងាត់អ្នកគ្រប់គ្រងឱ្យសោះ។" },
+          { type: "plan", text: "Free និង Starter ប្រើបានគណនីតែមួយ។" },
           { type: "image", id: "user-management", alt: "បញ្ជី User Management", capture: "User Management with an administrator and two cashier accounts." },
         ],
       },

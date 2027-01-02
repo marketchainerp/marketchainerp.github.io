@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock, Monitor } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, KeyRound, Monitor } from "lucide-react";
 import Footer from "../Footer";
 import JsonLd from "../JsonLd";
 import Navbar from "../Navbar";
 import DocBlocks from "../docs/DocBlocks";
 import { guideIcons } from "../docs/guideIcons";
 import { guidePath } from "./DocsHomePage";
+import type { DocPlan } from "../../content/docs/types";
 import { checkGuides, docGuides, getGuide, guideCopy } from "../../content/docs";
 import { pageMetadata } from "../../config/site";
 import { breadcrumbJsonLd } from "../../config/structuredData";
@@ -31,6 +32,18 @@ function EditionBadge({ locale }: { locale: Locale }) {
     <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-surface-line bg-surface-soft px-2.5 py-0.5 align-middle text-[12px] font-medium text-ink-500">
       <Monitor className="h-3 w-3" aria-hidden="true" />
       {getDictionary(locale).docs.edition.desktop}
+    </span>
+  );
+}
+
+const planNames = { STARTER: "Starter", STANDARD: "Standard" } as const;
+
+function PlanBadge({ plan, locale }: { plan: DocPlan; locale: Locale }) {
+  return (
+    <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-teal-300 bg-teal-100 px-2.5 py-0.5 align-middle text-[12px] font-medium text-navy-950">
+      <KeyRound className="h-3 w-3 text-teal-500" aria-hidden="true" />
+      <span className="sr-only">{getDictionary(locale).docs.plan}: </span>
+      {planNames[plan]}
     </span>
   );
 }
@@ -96,18 +109,21 @@ export default function DocsGuidePage({ locale, slug }: { locale: Locale; slug: 
           </nav>
 
           <article className="min-w-0 space-y-6">
-            {(hasDesktopSections || t.menuNote) && (
-              <div className="rounded-xl2 border border-surface-line bg-white px-5 py-4 text-[14px] leading-relaxed text-ink-500 shadow-card">
-                {hasDesktopSections && <p><Rich text={t.editionNote} strongClassName="font-semibold text-ink-700" /></p>}
-                {t.menuNote && <p className={hasDesktopSections ? "mt-1" : ""}>{t.menuNote}</p>}
-              </div>
-            )}
+            <div className="rounded-xl2 border border-surface-line bg-white px-5 py-4 text-[14px] leading-relaxed text-ink-500 shadow-card">
+              {hasDesktopSections && <p><Rich text={t.editionNote} strongClassName="font-semibold text-ink-700" /></p>}
+              {t.menuNote && <p className={hasDesktopSections ? "mt-1" : ""}>{t.menuNote}</p>}
+              <p className={hasDesktopSections || t.menuNote ? "mt-1" : ""}>
+                <Rich text={t.planNote} strongClassName="font-semibold text-ink-700" />{" "}
+                <Link href={localeHref(locale, "/#pricing")} className="font-semibold text-teal-500">{t.planLink}</Link>
+              </p>
+            </div>
 
             {copy.sections.map((section) => (
               <section key={section.id} id={section.id} className="scroll-mt-24 rounded-xl2 border border-surface-line bg-white p-6 shadow-card sm:p-8">
                 <h2 className="font-display text-[21px] font-bold leading-snug text-navy-950 sm:text-[23px]">
                   {section.title}
                   {section.edition === "desktop" && <EditionBadge locale={locale} />}
+                  {section.plan && <PlanBadge plan={section.plan} locale={locale} />}
                 </h2>
                 <DocBlocks blocks={section.blocks} locale={locale} />
               </section>

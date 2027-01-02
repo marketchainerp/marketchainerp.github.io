@@ -1,5 +1,5 @@
 /**
- * Community Edition installers, one per desktop platform.
+ * Desktop app installers, one per desktop platform.
  *
  * Installer URLs come from environment configuration so release hosting
  * (GitHub Releases, CDN, ...) can change without code changes. Only https URLs
@@ -56,6 +56,9 @@ export const platformDownloads: PlatformDownload[] = [
 export function downloadFor(platform: DetectedPlatform) {
   return platformDownloads.find((item) => item.platform === platform) ?? null;
 }
+
+/** MC Shop, the phone app. Phones keep their shop data under this address, so it must never change. */
+export const phoneAppUrl = "https://marketchain-shop.pages.dev";
 
 /** Releases page with every version, release notes and checksums. */
 export const releasesUrl = httpsUrl(process.env.NEXT_PUBLIC_MARKETCHAIN_RELEASES_URL);

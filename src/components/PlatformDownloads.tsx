@@ -60,6 +60,8 @@ export default function PlatformDownloads() {
                 <a
                   href={item.url}
                   download
+                  data-download={item.platform.toLowerCase()}
+                  data-cta="download_page"
                   rel="noopener"
                   aria-label={fmt(t.downloadAria, { name: item.name, fileType: item.fileType })}
                   className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-semibold transition-colors ${

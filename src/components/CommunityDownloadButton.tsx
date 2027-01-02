@@ -51,6 +51,8 @@ export default function CommunityDownloadButton({ locale = "en" }: { locale?: Lo
       <a
         href={download.url}
         download
+        data-download={download.platform.toLowerCase()}
+        data-cta="hero"
         rel="noopener"
         aria-label={fmt(t.ariaLabel, {
           name: download.name,
@@ -65,7 +67,7 @@ export default function CommunityDownloadButton({ locale = "en" }: { locale?: Lo
   }
 
   return (
-    <Link href={localeHref(locale, "/download")} className={className}>
+    <Link href={localeHref(locale, "/download")} data-cta="hero" data-cta-name="community_download" className={className}>
       {content}
     </Link>
   );

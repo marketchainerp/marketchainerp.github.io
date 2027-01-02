@@ -92,12 +92,14 @@ export default function Navbar({
             <>
               <Link
                 href={localeHref(locale, "/signup")}
+                data-cta="navbar" data-cta-name="sign_in"
                 className="text-[14.5px] font-medium text-ink-700 transition-colors hover:text-navy-950"
               >
                 {t.nav.signIn}
               </Link>
               <Link
                 href={localeHref(locale, "/signup")}
+                data-cta="navbar" data-cta-name="start_free"
                 className="group flex items-center gap-1.5 rounded-full bg-navy-950 px-4 py-2 text-[14.5px] font-medium text-white transition-colors hover:bg-navy-800"
               >
                 {t.nav.startFree}
@@ -148,11 +150,12 @@ export default function Navbar({
                 </Link>
               ) : (
                 <>
-                  <Link href={localeHref(locale, "/signup")} className="text-[15px] font-medium text-ink-700">
+                  <Link href={localeHref(locale, "/signup")} data-cta="navbar" data-cta-name="sign_in" className="text-[15px] font-medium text-ink-700">
                     {t.nav.signIn}
                   </Link>
                   <Link
                     href={localeHref(locale, "/signup")}
+                    data-cta="navbar" data-cta-name="start_free"
                     className="rounded-full bg-navy-950 px-4 py-2.5 text-center text-[15px] font-medium text-white"
                   >
                     {t.nav.startFree}

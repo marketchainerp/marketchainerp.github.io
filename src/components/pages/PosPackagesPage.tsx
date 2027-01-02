@@ -17,6 +17,7 @@ import Navbar from "../Navbar";
 import { posPackages, posPackagesHeroImage } from "../../config/posPackages";
 import type { PosPackage } from "../../config/posPackages";
 import { pricingPlans } from "../../config/pricing";
+import type { PlanCode } from "../../config/pricing";
 import { pageMetadata } from "../../config/site";
 import { breadcrumbJsonLd } from "../../config/structuredData";
 import { localeHref } from "../../i18n/config";
@@ -31,7 +32,7 @@ export function posPackagesMetadata(locale: Locale): Metadata {
   return pageMetadata({ ...getDictionary(locale).pages.posPackages, path: "/pos-packages/", locale });
 }
 
-const proLicensePrice = `$${pricingPlans.find((plan) => plan.code === "PRO_LICENSE")?.price.oneTime ?? 199}`;
+const planPrice = (code: PlanCode) => `$${pricingPlans.find((plan) => plan.code === code)?.price.oneTime ?? 0}`;
 
 const serviceIcons = {
   delivery: Truck,
@@ -110,6 +111,7 @@ export default function PosPackagesPage({ locale }: { locale: Locale }) {
               </div>
               <Link
                 href={localeHref(locale, "/download")}
+                data-cta="pos_packages"
                 className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-surface-line px-5 py-2.5 text-[14px] font-semibold text-navy-950 transition-colors hover:border-teal-500"
               >
                 {t.ownDevice.cta}
@@ -128,11 +130,16 @@ export default function PosPackagesPage({ locale }: { locale: Locale }) {
               </h2>
               <p className="mt-3 text-[15.5px] leading-relaxed text-ink-500">{t.software.subtitle}</p>
             </div>
-            <div className="mx-auto mt-10 grid max-w-[880px] gap-6 sm:grid-cols-2">
-              <SoftwareCard copy={t.software.community} price={t.software.community.price} href={localeHref(locale, "/download")} />
+            <div className="mx-auto mt-10 grid max-w-[1120px] gap-6 md:grid-cols-3">
+              <SoftwareCard copy={t.software.free} price={t.software.free.price} href={localeHref(locale, "/download")} />
               <SoftwareCard
-                copy={t.software.pro}
-                price={fmt(t.software.pro.price, { price: proLicensePrice })}
+                copy={t.software.starter}
+                price={fmt(t.software.starter.price, { price: planPrice("STARTER") })}
+                href={localeHref(locale, "/license/buy")}
+              />
+              <SoftwareCard
+                copy={t.software.standard}
+                price={fmt(t.software.standard.price, { price: planPrice("STANDARD") })}
                 href={localeHref(locale, "/license/buy")}
               />
             </div>
@@ -170,6 +177,7 @@ export default function PosPackagesPage({ locale }: { locale: Locale }) {
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href={localeHref(locale, "/request-demo")}
+                data-cta="pos_packages"
                 className="group inline-flex items-center gap-2 rounded-full bg-teal-500 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-teal-400"
               >
                 {t.cta.contact}
@@ -177,6 +185,7 @@ export default function PosPackagesPage({ locale }: { locale: Locale }) {
               </Link>
               <Link
                 href={localeHref(locale, "/#pricing")}
+                data-cta="pos_packages"
                 className="inline-flex items-center rounded-full border border-white/20 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:border-white/50"
               >
                 {t.cta.pricing}
@@ -234,12 +243,13 @@ function PackageCard({ item, t, locale }: { item: PosPackage; t: Copy; locale: L
 
       <p className="mt-5 border-t border-surface-line pt-4 text-[13px] leading-relaxed text-ink-500">
         <span className="font-semibold text-navy-950">{t.softwareLabel}:</span>{" "}
-        {fmt(t.softwareValue, { price: proLicensePrice })}
+        {fmt(t.softwareValue, { starter: planPrice("STARTER"), standard: planPrice("STANDARD") })}
       </p>
 
       <div className="mt-5">
         <Link
             href={localeHref(locale, "/request-demo")}
+            data-cta="pos_packages"
             className={`group flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[14.5px] font-semibold transition-colors ${
               item.featured ? "bg-teal-500 text-white hover:bg-teal-400" : "bg-navy-950 text-white hover:bg-navy-800"
             }`}
@@ -268,6 +278,7 @@ function SoftwareCard({
       <p className="mt-2 flex-1 text-[14.5px] leading-relaxed text-ink-500">{copy.text}</p>
       <Link
         href={href}
+        data-cta="pos_packages"
         className="group mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy-950 hover:text-teal-500"
       >
         {copy.cta}

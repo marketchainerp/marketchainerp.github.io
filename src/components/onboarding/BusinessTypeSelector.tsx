@@ -21,6 +21,7 @@ import type { LucideIcon } from "lucide-react";
 import type { BusinessTypeOption } from "../../types/onboarding";
 import OnboardingNavigation from "./OnboardingNavigation";
 import { useOnboardingState } from "./useOnboardingState";
+import { trackEvent } from "../../lib/analytics";
 import { localeHref } from "../../i18n/config";
 import { getDictionary } from "../../i18n/dictionaries";
 import { useLocale } from "../../i18n/useLocale";
@@ -62,6 +63,7 @@ export default function BusinessTypeSelector({
       return;
     }
 
+    trackEvent("onboarding_step", { step: "business_type", business_type: state.businessType });
     router.push(localeHref(locale, "/onboarding/experience"));
   }
 
