@@ -17,7 +17,7 @@ function httpsUrl(value: string | undefined) {
   }
 }
 
-/** Receives `{ email, topic }` for "notify me" sign-ups (Community download, Pro License). */
+/** Receives `{ email, topic }` for "notify me" sign-ups (download, paid offline licenses). */
 export const notifyEndpoint = httpsUrl(process.env.NEXT_PUBLIC_MARKETCHAIN_NOTIFY_URL);
 
 /** Receives `{ name, email, businessName, message }` guided demo requests. */

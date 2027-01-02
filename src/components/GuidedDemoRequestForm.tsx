@@ -8,6 +8,7 @@ import BrandLogo from "./BrandLogo";
 import LanguageSwitcher from "./LanguageSwitcher";
 import ThemeToggle from "./ThemeToggle";
 import { demoRequestEndpoint, postForm } from "../config/forms";
+import { trackEvent } from "../lib/analytics";
 import { localeHref } from "../i18n/config";
 import { getDictionary } from "../i18n/dictionaries";
 import { useLocale } from "../i18n/useLocale";
@@ -61,6 +62,7 @@ export default function GuidedDemoRequestForm({ contacts }: { contacts: DemoCont
 
     try {
       await postForm(demoRequestEndpoint, payload, t.sendFailed);
+      trackEvent("generate_lead", { form: "guided_demo" });
       setSubmitted(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : t.sendFailed);

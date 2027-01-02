@@ -17,11 +17,13 @@ const phoneShop: DocGuide = {
         blocks: [
           { type: "p", text: "Finish the **Getting started** guide first. This guide covers what is different for a phone shop." },
           { type: "p", text: "When you chose **Phone Accessories** as your business type, MarketChain turned on **IMEI & serial numbers**, **Repair tickets**, **Linked services**, **Item packages** and the **Product or Service** choice for items." },
+          { type: "plan", text: "Most of this guide needs **Standard**: IMEI numbers, repairs, services and packages." },
         ],
       },
       {
         id: "features",
         title: "1. Check your phone shop features",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "System Setting › Store Features" },
@@ -40,6 +42,7 @@ const phoneShop: DocGuide = {
       {
         id: "phones",
         title: "2. Add phones with IMEI and warranty",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "Inventory › Items › New Item" },
           {
@@ -58,6 +61,7 @@ const phoneShop: DocGuide = {
       {
         id: "services",
         title: "3. Add services and link them",
+        plan: "STANDARD",
         blocks: [
           { type: "p", text: "Create your labour and service fees as items with **Product or Service** set to Service, such as Screen replacement labour or Screen protector fitting." },
           { type: "p", text: "Then open an item, such as a tempered-glass screen protector, and choose its **Linked services**. When the item is sold, its services are added too. The cashier can remove them." },
@@ -76,6 +80,7 @@ const phoneShop: DocGuide = {
       {
         id: "packages",
         title: "4. Create packages (optional)",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "p", text: "A package sells several items together at one price, such as a phone with a case, charger and screen protector. Set **Item Option** to Package and add its parts. Selling the package takes each part out of stock." },
@@ -85,6 +90,7 @@ const phoneShop: DocGuide = {
       {
         id: "selling",
         title: "5. Sell a phone",
+        plan: "STARTER",
         edition: "desktop",
         blocks: [
           { type: "path", text: "Sales › All Sales › New Sale" },
@@ -97,12 +103,14 @@ const phoneShop: DocGuide = {
               "Print the A5 receipt with the IMEI and warranty.",
             ],
           },
+          { type: "plan", text: "Scanning an IMEI, services and packages need **Standard**." },
           { type: "image", id: "phone-new-sale", alt: "New Sale with a phone and IMEI", capture: "Sales › New Sale with a customer, a phone line with its IMEI, and a case." },
         ],
       },
       {
         id: "repairs",
         title: "6. Take in a repair",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "Sales › Repairs › New Repair" },
@@ -125,6 +133,7 @@ const phoneShop: DocGuide = {
       {
         id: "customers",
         title: "7. Keep your customer list",
+        plan: "STARTER",
         edition: "desktop",
         blocks: [
           { type: "path", text: "Sales › Customers" },
@@ -135,6 +144,7 @@ const phoneShop: DocGuide = {
       {
         id: "imei-lookup",
         title: "8. Look up a phone by IMEI",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "Inventory › IMEI Lookup" },
@@ -156,11 +166,13 @@ const phoneShop: DocGuide = {
         blocks: [
           { type: "p", text: "សូមបញ្ចប់របៀបប្រើ **ចាប់ផ្តើមប្រើ** ជាមុនសិន។ របៀបប្រើនេះនិយាយពីអ្វីដែលខុសគ្នាសម្រាប់ហាងទូរស័ព្ទ។" },
           { type: "p", text: "នៅពេលអ្នកជ្រើស **Phone Accessories** ជាប្រភេទអាជីវកម្ម MarketChain បានបើក **IMEI & serial numbers**, **Repair tickets**, **Linked services**, **Item packages** និងជម្រើស **Product or Service** សម្រាប់ទំនិញ។" },
+          { type: "plan", text: "ភាគច្រើននៃរបៀបប្រើនេះត្រូវការ **Standard**៖ លេខ IMEI ការជួសជុល សេវា និងកញ្ចប់ទំនិញ។" },
         ],
       },
       {
         id: "features",
         title: "១. ពិនិត្យមុខងារហាងទូរស័ព្ទ",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "System Setting › Store Features" },
@@ -179,6 +191,7 @@ const phoneShop: DocGuide = {
       {
         id: "phones",
         title: "២. បញ្ចូលទូរស័ព្ទជាមួយ IMEI និងការធានា",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "Inventory › Items › New Item" },
           {
@@ -197,6 +210,7 @@ const phoneShop: DocGuide = {
       {
         id: "services",
         title: "៣. បញ្ចូលសេវា ហើយភ្ជាប់វា",
+        plan: "STANDARD",
         blocks: [
           { type: "p", text: "បង្កើតថ្លៃជួសជុល និងថ្លៃសេវាជាទំនិញដែល **Product or Service** ជា Service ដូចជា ថ្លៃប្តូរអេក្រង់ ឬថ្លៃបិទកញ្ចក់ការពារ។" },
           { type: "p", text: "បន្ទាប់មកបើកទំនិញ ដូចជាកញ្ចក់ការពារអេក្រង់ ហើយជ្រើស **Linked services** របស់វា។ ពេលលក់ទំនិញនោះ សេវារបស់វាក៏ត្រូវបានបន្ថែមដែរ។ អ្នកគិតលុយអាចដកវាចេញបាន។" },
@@ -215,6 +229,7 @@ const phoneShop: DocGuide = {
       {
         id: "packages",
         title: "៤. បង្កើតកញ្ចប់ទំនិញ (ស្រេចចិត្ត)",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "p", text: "កញ្ចប់មួយលក់ទំនិញច្រើនមុខជាមួយគ្នាក្នុងតម្លៃតែមួយ ដូចជាទូរស័ព្ទជាមួយស្រោម សាកថ្ម និងកញ្ចក់ការពារ។ កំណត់ **Item Option** ជា Package ហើយបន្ថែមផ្នែករបស់វា។ ការលក់កញ្ចប់នឹងកាត់ផ្នែកនីមួយៗចេញពីស្តុក។" },
@@ -224,6 +239,7 @@ const phoneShop: DocGuide = {
       {
         id: "selling",
         title: "៥. លក់ទូរស័ព្ទ",
+        plan: "STARTER",
         edition: "desktop",
         blocks: [
           { type: "path", text: "Sales › All Sales › New Sale" },
@@ -236,12 +252,14 @@ const phoneShop: DocGuide = {
               "ព្រីនវិក្កយបត្រ A5 ដែលមានលេខ IMEI និងការធានា។",
             ],
           },
+          { type: "plan", text: "ការស្កេន IMEI សេវា និងកញ្ចប់ទំនិញ ត្រូវការ **Standard**។" },
           { type: "image", id: "phone-new-sale", alt: "New Sale ជាមួយទូរស័ព្ទ និង IMEI", capture: "Sales › New Sale with a customer, a phone line with its IMEI, and a case." },
         ],
       },
       {
         id: "repairs",
         title: "៦. ទទួលការជួសជុល",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "Sales › Repairs › New Repair" },
@@ -264,6 +282,7 @@ const phoneShop: DocGuide = {
       {
         id: "customers",
         title: "៧. រក្សាបញ្ជីអតិថិជន",
+        plan: "STARTER",
         edition: "desktop",
         blocks: [
           { type: "path", text: "Sales › Customers" },
@@ -274,6 +293,7 @@ const phoneShop: DocGuide = {
       {
         id: "imei-lookup",
         title: "៨. ស្វែងរកទូរស័ព្ទតាម IMEI",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "Inventory › IMEI Lookup" },

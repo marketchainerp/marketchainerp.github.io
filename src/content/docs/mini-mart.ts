@@ -32,6 +32,7 @@ const miniMart: DocGuide = {
               "**Brands:** helpful for drinks, snacks and personal care.",
             ],
           },
+          { type: "plan", text: "Free has up to 3 units. **Starter** has no limit." },
         ],
       },
       {
@@ -58,6 +59,7 @@ const miniMart: DocGuide = {
               ["Rice 5kg", "Bag", "$4.20", "$5.50", "5"],
             ],
           },
+          { type: "plan", text: "The Reorder Level and stock need **Starter**. Free does not count stock." },
           { type: "image", id: "minimart-item-barcode", alt: "New item with a scanned barcode", capture: "Inventory › Items › New Item with the barcode filled in by a scanner and a Reorder Level." },
           { type: "tip", text: "Items without a barcode, such as fruit or loose eggs, can be sold by tapping them on the POS. Give them a clear name and a picture." },
         ],
@@ -65,6 +67,7 @@ const miniMart: DocGuide = {
       {
         id: "suppliers",
         title: "3. Add suppliers and buy with purchase orders",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "Purchasing › Vendors, then Purchasing › Orders" },
           {
@@ -91,12 +94,14 @@ const miniMart: DocGuide = {
               "For KHQR, the POS shows a QR code. Turn on **Customer display** (your name › Customer display) to show it on a second screen facing the customer.",
             ],
           },
+          { type: "plan", text: "KHQR needs **Starter**. Free takes cash." },
           { type: "image", id: "minimart-pos", alt: "POS with scanned items", capture: "Sales › POS with several scanned grocery items in the cart." },
         ],
       },
       {
         id: "stock",
         title: "5. Keep your shelves right",
+        plan: "STARTER",
         blocks: [
           {
             type: "list",
@@ -113,6 +118,7 @@ const miniMart: DocGuide = {
       {
         id: "expenses",
         title: "6. Record your shop costs",
+        plan: "STARTER",
         blocks: [
           { type: "path", text: "Finance › Expenses & Money Out" },
           { type: "p", text: "Record rent, electricity, water, internet and staff costs, in USD or riel. Add monthly bills as recurring bills, and pay each one when it is due. Your reports then show what you really earn." },
@@ -148,6 +154,7 @@ const miniMart: DocGuide = {
               "**ម៉ាក៖** មានប្រយោជន៍សម្រាប់ភេសជ្ជៈ នំចំណីអាហារ និងផលិតផលថែរក្សាខ្លួន។",
             ],
           },
+          { type: "plan", text: "Free មានឯកតារហូតដល់ 3។ **Starter** មិនកំណត់ចំនួន។" },
         ],
       },
       {
@@ -174,6 +181,7 @@ const miniMart: DocGuide = {
               ["អង្ករ 5kg", "បាវ", "$4.20", "$5.50", "5"],
             ],
           },
+          { type: "plan", text: "Reorder Level និងស្តុក ត្រូវការ **Starter**។ Free មិនរាប់ស្តុកទេ។" },
           { type: "image", id: "minimart-item-barcode", alt: "ទំនិញថ្មីជាមួយបាកូដដែលបានស្កេន", capture: "Inventory › Items › New Item with the barcode filled in by a scanner and a Reorder Level." },
           { type: "tip", text: "ទំនិញដែលគ្មានបាកូដ ដូចជាផ្លែឈើ ឬពងមាន់រាយ អាចលក់ដោយចុចលើវានៅ POS។ សូមដាក់ឈ្មោះច្បាស់ និងរូបភាព។" },
         ],
@@ -181,6 +189,7 @@ const miniMart: DocGuide = {
       {
         id: "suppliers",
         title: "៣. បន្ថែមអ្នកផ្គត់ផ្គង់ ហើយទិញដោយ purchase order",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "Purchasing › Vendors បន្ទាប់មក Purchasing › Orders" },
           {
@@ -207,12 +216,14 @@ const miniMart: DocGuide = {
               "សម្រាប់ KHQR POS នឹងបង្ហាញ QR កូដ។ បើក **Customer display** (ឈ្មោះរបស់អ្នក › Customer display) ដើម្បីបង្ហាញវានៅលើអេក្រង់ទីពីរដែលបែរទៅរកអតិថិជន។",
             ],
           },
+          { type: "plan", text: "KHQR ត្រូវការ **Starter**។ Free ទទួលតែសាច់ប្រាក់។" },
           { type: "image", id: "minimart-pos", alt: "POS ជាមួយទំនិញដែលបានស្កេន", capture: "Sales › POS with several scanned grocery items in the cart." },
         ],
       },
       {
         id: "stock",
         title: "៥. រក្សាធ្នើឱ្យត្រឹមត្រូវ",
+        plan: "STARTER",
         blocks: [
           {
             type: "list",
@@ -229,6 +240,7 @@ const miniMart: DocGuide = {
       {
         id: "expenses",
         title: "៦. កត់ត្រាចំណាយហាង",
+        plan: "STARTER",
         blocks: [
           { type: "path", text: "Finance › Expenses & Money Out" },
           { type: "p", text: "កត់ត្រាថ្លៃជួល ភ្លើង ទឹក អ៊ីនធឺណិត និងប្រាក់ខែបុគ្គលិក ជាដុល្លារ ឬរៀល។ បន្ថែមវិក្កយបត្រប្រចាំខែជា recurring bills ហើយបង់វានីមួយៗនៅពេលដល់កំណត់។ បន្ទាប់មករបាយការណ៍របស់អ្នកនឹងបង្ហាញប្រាក់ចំណូលពិតប្រាកដ។" },

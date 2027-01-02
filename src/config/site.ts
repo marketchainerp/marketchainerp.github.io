@@ -26,7 +26,7 @@ export const absoluteUrl = (path = "/") => new URL(path, siteUrl).toString();
 export const site = {
   name: "MarketChain ERP",
   shortName: "MarketChain",
-  title: "MarketChain POS & ERP for Small Business | Free Offline Community Edition",
+  title: "MarketChain POS & ERP for Small Business | Free Offline POS",
   description:
     "Free POS and ERP software for shops, cafés and restaurants. Manage sales, inventory, purchasing and reports. Works offline on your own computer, or in the cloud.",
   keywords: [

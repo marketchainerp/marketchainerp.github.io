@@ -1,6 +1,8 @@
 import { ArrowDown, ArrowRight, CircleCheck, ScanBarcode, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import Link from "next/link";
+import { localeHref } from "../i18n/config";
 import type { Locale } from "../i18n/config";
 import { getDictionary } from "../i18n/dictionaries";
 import type { Dictionary } from "../i18n/dictionaries";
@@ -100,6 +102,14 @@ export default function Workflow({ locale }: { locale: Locale }) {
             </li>
           ))}
         </ol>
+
+        <Link
+          href={localeHref(locale, "/simulation")}
+          className="group mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-navy-950 transition-colors hover:text-teal-500"
+        >
+          {t.simulationLink}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

@@ -16,6 +16,7 @@ const fashion: DocGuide = {
         title: "Before you start",
         blocks: [
           { type: "p", text: "Finish the **Getting started** guide first. This guide covers what is different for a fashion shop: one item, many sizes and colours." },
+          { type: "plan", text: "Sizes and colours as variants need **Standard**. On Free and Starter, add each size and colour as its own item." },
         ],
       },
       {
@@ -38,6 +39,7 @@ const fashion: DocGuide = {
       {
         id: "variants",
         title: "2. Add an item with sizes and colours",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "Inventory › Items › New Item" },
           {
@@ -66,6 +68,7 @@ const fashion: DocGuide = {
       {
         id: "opening-stock",
         title: "3. Count stock per size",
+        plan: "STARTER",
         blocks: [
           { type: "path", text: "Inventory › Stock Movement › Stock In" },
           { type: "p", text: "Add each variant as its own line, such as Cotton T-Shirt White / M × 12, then choose **Submit All Items**. Scanning the barcodes is the fastest way." },
@@ -109,6 +112,7 @@ const fashion: DocGuide = {
               "Set a **Reorder Level** on popular items; the Item Report then shows them as low stock early.",
             ],
           },
+          { type: "plan", text: "The Stock Report and Reorder Level need **Starter**." },
         ],
       },
       {
@@ -117,6 +121,7 @@ const fashion: DocGuide = {
         edition: "desktop",
         blocks: [
           { type: "p", text: "The desktop app does not yet process returns or exchanges on a completed sale. Decide your exchange policy, and record returned goods with a **Stock In** so your stock stays correct." },
+          { type: "plan", text: "Stock In needs **Starter**." },
         ],
       },
     ],
@@ -133,6 +138,7 @@ const fashion: DocGuide = {
         title: "មុនពេលចាប់ផ្តើម",
         blocks: [
           { type: "p", text: "សូមបញ្ចប់របៀបប្រើ **ចាប់ផ្តើមប្រើ** ជាមុនសិន។ របៀបប្រើនេះនិយាយពីអ្វីដែលខុសគ្នាសម្រាប់ហាងម៉ូដ៖ ទំនិញមួយ ប៉ុន្តែមានទំហំ និងពណ៌ច្រើន។" },
+          { type: "plan", text: "ទំហំ និងពណ៌ជាជម្រើសទំនិញ ត្រូវការ **Standard**។ លើ Free និង Starter សូមបញ្ចូលទំហំ និងពណ៌នីមួយៗជាទំនិញដាច់ដោយឡែក។" },
         ],
       },
       {
@@ -155,6 +161,7 @@ const fashion: DocGuide = {
       {
         id: "variants",
         title: "២. បញ្ចូលទំនិញដែលមានទំហំ និងពណ៌",
+        plan: "STANDARD",
         blocks: [
           { type: "path", text: "Inventory › Items › New Item" },
           {
@@ -183,6 +190,7 @@ const fashion: DocGuide = {
       {
         id: "opening-stock",
         title: "៣. រាប់ស្តុកតាមទំហំ",
+        plan: "STARTER",
         blocks: [
           { type: "path", text: "Inventory › Stock Movement › Stock In" },
           { type: "p", text: "បន្ថែម variant នីមួយៗជាបន្ទាត់ដាច់ដោយឡែក ដូចជា អាវយឺតកប្បាស White / M × 12 រួចចុច **Submit All Items**។ ការស្កេនបាកូដគឺជាវិធីលឿនបំផុត។" },
@@ -226,6 +234,7 @@ const fashion: DocGuide = {
               "កំណត់ **Reorder Level** លើទំនិញពេញនិយម បន្ទាប់មក Item Report នឹងបង្ហាញវាជាស្តុកទាបតាំងពីដំបូង។",
             ],
           },
+          { type: "plan", text: "Stock Report និង Reorder Level ត្រូវការ **Starter**។" },
         ],
       },
       {
@@ -234,6 +243,7 @@ const fashion: DocGuide = {
         edition: "desktop",
         blocks: [
           { type: "p", text: "កម្មវិធីកុំព្យូទ័រមិនទាន់ដំណើរការការប្តូរ ឬការប្រគល់ទំនិញវិញលើការលក់ដែលបានបញ្ចប់នៅឡើយទេ។ សូមកំណត់គោលការណ៍ប្តូរទំនិញរបស់អ្នក ហើយកត់ត្រាទំនិញដែលប្រគល់មកវិញដោយ **Stock In** ដើម្បីឱ្យស្តុករបស់អ្នកនៅត្រឹមត្រូវ។" },
+          { type: "plan", text: "Stock In ត្រូវការ **Starter**។" },
         ],
       },
     ],

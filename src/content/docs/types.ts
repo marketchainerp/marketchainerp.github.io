@@ -8,6 +8,9 @@
 /** Which MarketChain app a section applies to. Untagged sections apply to both. */
 export type DocEdition = "desktop" | "cloud";
 
+/** The offline plan a desktop feature starts at. No plan means it works on Free. Must match the desktop app's locks. */
+export type DocPlan = "STARTER" | "STANDARD";
+
 export type DocBlock =
   /** A paragraph. */
   | { type: "p"; text: string }
@@ -24,6 +27,8 @@ export type DocBlock =
   | { type: "image"; id: string; alt: string; capture: string }
   | { type: "tip"; text: string }
   | { type: "warning"; text: string }
+  /** Which plan part of the section needs, when `plan` does not cover the whole section. */
+  | { type: "plan"; text: string }
   /** A small table, e.g. example items. */
   | { type: "table"; head: string[]; rows: string[][] };
 
@@ -32,6 +37,8 @@ export type DocSection = {
   id: string;
   title: string;
   edition?: DocEdition;
+  /** Set when the whole section needs this plan. */
+  plan?: DocPlan;
   blocks: DocBlock[];
 };
 

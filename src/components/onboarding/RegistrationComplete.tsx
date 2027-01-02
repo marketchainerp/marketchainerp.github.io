@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { StartingExperience } from "../../types/onboarding";
+import { trackEvent } from "../../lib/analytics";
 import { localeHref } from "../../i18n/config";
 import { getDictionary } from "../../i18n/dictionaries";
 import { useLocale } from "../../i18n/useLocale";
@@ -44,6 +45,7 @@ export default function RegistrationComplete({
       {appUrl ? (
         <a
           href={appUrl}
+          onClick={() => trackEvent("onboarding_complete", { experience })}
           rel={experience === "FRESH" ? "noreferrer" : undefined}
           className="mt-5 inline-flex rounded-full bg-navy-950 px-5 py-2.5 text-[14px] font-semibold text-white hover:bg-navy-800"
         >

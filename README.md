@@ -100,6 +100,13 @@ until their real business links are configured. Use the business's full
 option appears only when an address is configured. Contact links open the
 external channel; they do not submit the form or show a sent confirmation.
 
+## Analytics
+
+Google Analytics 4 is built in and stays off until
+`NEXT_PUBLIC_GA_MEASUREMENT_ID` is set in `.env`. See
+[docs/google-analytics.md](docs/google-analytics.md) for the GA4 console setup
+checklist, the tracked events, and how to add new ones.
+
 ## Design notes
 
 - **Palette:** deep navy (`navy-950` `#080E1A`) for the hero, differentiator,

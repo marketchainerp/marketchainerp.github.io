@@ -95,7 +95,11 @@ export default function Pricing({ locale = "en" }: { locale?: Locale }) {
           )}
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-[880px] grid-cols-1 gap-6 md:grid-cols-2">
+        <div
+          className={`mx-auto mt-10 grid grid-cols-1 gap-6 ${
+            deployment === "LOCAL" ? "max-w-[1120px] lg:grid-cols-3" : "max-w-[880px] md:grid-cols-2"
+          }`}
+        >
           {plans.map((plan) => (
             <PlanCard key={plan.code} plan={plan} period={period} t={t} tr={tr} locale={locale} />
           ))}
@@ -120,7 +124,7 @@ export default function Pricing({ locale = "en" }: { locale?: Locale }) {
         </div>
 
         <div id={matrixId} hidden={!showMatrix} className="mt-8">
-          <FeatureMatrix t={t} tr={tr} />
+          <FeatureMatrix deployment={deployment} plans={plans} t={t} tr={tr} />
         </div>
 
         <div className="mx-auto mt-20 max-w-[760px]">
@@ -179,6 +183,7 @@ function PlanCard({
       </div>
       <p className="mt-2 text-[13px] text-ink-500">
         {tr(plan.priceNote)}
+        {plan.updatesPerYear !== undefined && fmt(t.updatesAfter, { price: `$${plan.updatesPerYear}` })}
         {plan.billing === "SUBSCRIPTION" && period === "ANNUAL" && savings > 0 && fmt(t.saveMonths, { count: savings })}
       </p>
 
@@ -194,6 +199,7 @@ function PlanCard({
       <div className="mt-8 space-y-3">
         <Link
           href={localeHref(locale, plan.primaryCta.href)}
+          data-cta="pricing"
           className={`group flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition-colors ${
             featured
               ? "bg-teal-500 text-white hover:bg-teal-400"
@@ -206,6 +212,7 @@ function PlanCard({
         {plan.secondaryCta && (
           <Link
             href={localeHref(locale, plan.secondaryCta.href)}
+            data-cta="pricing"
             className="block text-center text-[13.5px] font-medium text-ink-500 underline-offset-4 transition-colors hover:text-navy-950 hover:underline"
           >
             {tr(plan.secondaryCta.label)}
@@ -238,7 +245,7 @@ function PriceLabel({ plan, period, t }: { plan: PricingPlan; period: BillingPer
   );
 }
 
-function FeatureMatrix({ t, tr }: { t: Copy; tr: Translate }) {
+function FeatureMatrix({ deployment, plans, t, tr }: { deployment: Deployment; plans: PricingPlan[]; t: Copy; tr: Translate }) {
   return (
     <div className="overflow-x-auto rounded-xl2 border border-surface-line">
       <table className="w-full min-w-[720px] border-collapse text-left text-[13.5px]">
@@ -246,7 +253,7 @@ function FeatureMatrix({ t, tr }: { t: Copy; tr: Translate }) {
         <thead>
           <tr className="bg-surface-soft">
             <th scope="col" className="px-5 py-4 font-semibold text-ink-500">{t.feature}</th>
-            {pricingPlans.map((plan) => (
+            {plans.map((plan) => (
               <th key={plan.code} scope="col" className="px-4 py-4 font-display text-[14px] font-bold text-navy-950">
                 {plan.name}
                 <span className="mt-0.5 block font-body text-[11.5px] font-medium text-ink-500">
@@ -256,19 +263,19 @@ function FeatureMatrix({ t, tr }: { t: Copy; tr: Translate }) {
             ))}
           </tr>
         </thead>
-        {featureMatrix.map((group) => (
+        {featureMatrix[deployment].map((group) => (
           <tbody key={group.title}>
             <tr>
-              <th scope="colgroup" colSpan={pricingPlans.length + 1} className="border-t border-surface-line bg-white px-5 pb-2 pt-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-teal-500">
+              <th scope="colgroup" colSpan={plans.length + 1} className="border-t border-surface-line bg-white px-5 pb-2 pt-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-teal-500">
                 {tr(group.title)}
               </th>
             </tr>
             {group.rows.map((row) => (
               <tr key={row.label} className="border-t border-surface-line">
                 <th scope="row" className="px-5 py-3 font-medium text-navy-950">{tr(row.label)}</th>
-                {pricingPlans.map((plan) => (
+                {plans.map((plan) => (
                   <td key={plan.code} className="px-4 py-3 text-ink-700">
-                    <MatrixValue value={row.values[plan.code]} t={t} tr={tr} />
+                    <MatrixValue value={row.values[plan.code] ?? false} t={t} tr={tr} />
                   </td>
                 ))}
               </tr>

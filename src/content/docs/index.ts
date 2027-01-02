@@ -23,7 +23,7 @@ const imageIds = (copy: DocGuideCopy) =>
 
 /**
  * Fails the build when the guides and their routes disagree, or when a translation has different sections,
- * editions or screenshots from the English, so a page is never published half translated.
+ * editions, plans or screenshots from the English, so a page is never published half translated.
  */
 export function checkGuides(guides: DocGuide[] = docGuides): void {
   const problems: string[] = [];
@@ -32,7 +32,7 @@ export function checkGuides(guides: DocGuide[] = docGuides): void {
   const allImages = new Map<string, string>();
   for (const guide of guides) {
     const { en, km } = guide;
-    const shape = (copy: DocGuideCopy) => copy.sections.map((section) => `${section.id}:${section.edition ?? ""}`).join(",");
+    const shape = (copy: DocGuideCopy) => copy.sections.map((section) => `${section.id}:${section.edition ?? ""}:${section.plan ?? ""}:${section.blocks.filter((block) => block.type === "plan").length}`).join(",");
     if (shape(en) !== shape(km)) problems.push(`${guide.slug}: Khmer sections differ from English.`);
     if (imageIds(en).join() !== imageIds(km).join()) problems.push(`${guide.slug}: Khmer screenshots differ from English.`);
     const ids = en.sections.map((section) => section.id);

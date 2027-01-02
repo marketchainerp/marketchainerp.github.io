@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { FileUp, Sparkles, Store } from "lucide-react";
 import type { StartingExperience } from "../../types/onboarding";
 import { onboardingErrorMessage, registerWorkspace } from "../../services/onboarding-api";
+import { onboardingErrorType, trackEvent } from "../../lib/analytics";
 import { localeHref } from "../../i18n/config";
 import { getDictionary } from "../../i18n/dictionaries";
 import { useLocale } from "../../i18n/useLocale";
@@ -44,6 +45,11 @@ export default function StartingExperienceSelector() {
     }
 
     if (state.startingExperience === "DEMO") {
+      trackEvent("onboarding_step", {
+        step: "experience",
+        experience: "DEMO",
+        ...(state.businessType ? { business_type: state.businessType } : {}),
+      });
       router.push(localeHref(locale, "/onboarding/demo-preview"));
       return;
     }
@@ -75,9 +81,12 @@ export default function StartingExperienceSelector() {
       if (!result.client?.id) throw new Error(dictionary.incompleteResponse);
       if (!result.auth?.accessToken) throw new Error(t.missingToken);
       setAccessToken(result.auth.accessToken);
+      trackEvent("onboarding_step", { step: "experience", business_type: state.businessType, experience: state.startingExperience });
+      trackEvent("sign_up", { method: "email", business_type: state.businessType, experience: state.startingExperience });
       clearCredentials();
       setCompleted(true);
     } catch (err) {
+      trackEvent("onboarding_error", { step: "create_workspace", error_type: onboardingErrorType(err) });
       setError(onboardingErrorMessage(err, dictionary.api, t.createFailed));
     } finally {
       submitting.current = false;

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Bell } from "lucide-react";
 import { notifyEndpoint, postForm } from "../config/forms";
+import { trackEvent } from "../lib/analytics";
 import { getDictionary } from "../i18n/dictionaries";
 import { useLocale } from "../i18n/useLocale";
 
@@ -53,6 +54,7 @@ export default function NotifyForm({
 
     try {
       await postForm(notifyEndpoint, { email, topic }, t.saveFailed);
+      trackEvent("notify_signup", { topic: topic.toLowerCase() });
       setSubmitted(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : t.saveFailed);

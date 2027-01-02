@@ -1,4 +1,4 @@
-import { AlertTriangle, Lightbulb, MousePointerClick } from "lucide-react";
+import { AlertTriangle, KeyRound, Lightbulb, MousePointerClick } from "lucide-react";
 import type { DocBlock } from "../../content/docs/types";
 import type { Locale } from "../../i18n/config";
 import { getDictionary } from "../../i18n/dictionaries";
@@ -61,6 +61,13 @@ export default function DocBlocks({ blocks, locale }: { blocks: DocBlock[]; loca
               </div>
             );
           }
+          case "plan":
+            return (
+              <p key={index} className="mt-5 flex gap-3 rounded-xl border border-surface-line bg-surface-soft p-4 text-[14.5px] leading-relaxed text-ink-700">
+                <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-teal-500" aria-hidden="true" />
+                <span><span className="font-semibold">{t.plan}: </span><Rich text={block.text} /></span>
+              </p>
+            );
           case "table":
             return (
               <div key={index} className="mt-5 overflow-x-auto rounded-xl border border-surface-line">

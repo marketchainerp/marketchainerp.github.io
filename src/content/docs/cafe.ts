@@ -17,11 +17,13 @@ const cafe: DocGuide = {
         blocks: [
           { type: "p", text: "Finish the **Getting started** guide first: store details, exchange rate, printers and staff. This guide only covers what is different for a café." },
           { type: "p", text: "When you chose **Café** as your business type, MarketChain turned on three café features for you: **Modifiers**, **Cup stickers** and **Queue number**." },
+          { type: "plan", text: "Drink options, cup stickers, queue numbers and drink sizes need **Standard**. On Free and Starter you can still sell drinks from the POS." },
         ],
       },
       {
         id: "features",
         title: "1. Check your café features",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "System Setting › Store Features" },
@@ -76,12 +78,14 @@ const cafe: DocGuide = {
               ["Bottled Water", "Bottled Drinks", "One price $0.50", "Yes"],
             ],
           },
+          { type: "plan", text: "Sizes need **Standard**. On Free and Starter, add each size as its own item, such as Iced Latte M. Tracking stock needs **Starter**." },
           { type: "image", id: "cafe-drink-variants", alt: "Drink item with size variants", capture: "Inventory › Items, editing Iced Latte with Small, Medium and Large variants and their prices." },
         ],
       },
       {
         id: "modifiers",
         title: "4. Create modifier groups",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "System Setting › Modules › Items Management › Modifier Groups" },
@@ -112,6 +116,7 @@ const cafe: DocGuide = {
       {
         id: "stickers",
         title: "5. Set up the cup sticker printer",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "POS › your name (top right) › Cup Sticker Printer" },
@@ -133,6 +138,7 @@ const cafe: DocGuide = {
               "Give the customer their queue number. The stickers print for the bar.",
             ],
           },
+          { type: "plan", text: "On Free and Starter, the POS does not ask for sizes or options, and prints no stickers or queue number. KHQR needs **Starter**." },
           { type: "image", id: "cafe-pos-modifiers", alt: "Choosing drink options on the POS", capture: "Sales › POS with the modifier window open for an Iced Latte." },
         ],
       },
@@ -148,6 +154,7 @@ const cafe: DocGuide = {
               "A modifier group's price is in one currency. Use it on drinks priced in the same currency.",
             ],
           },
+          { type: "plan", text: "Purchasing needs **Standard**. Expenses need **Starter**." },
         ],
       },
     ],
@@ -165,11 +172,13 @@ const cafe: DocGuide = {
         blocks: [
           { type: "p", text: "សូមបញ្ចប់របៀបប្រើ **ចាប់ផ្តើមប្រើ** ជាមុនសិន៖ ព័ត៌មានហាង អត្រាប្តូរប្រាក់ ម៉ាស៊ីនព្រីន និងបុគ្គលិក។ របៀបប្រើនេះនិយាយតែពីអ្វីដែលខុសគ្នាសម្រាប់ហាងកាហ្វេប៉ុណ្ណោះ។" },
           { type: "p", text: "នៅពេលអ្នកជ្រើសរើស **Café** ជាប្រភេទអាជីវកម្ម MarketChain បានបើកមុខងារបីសម្រាប់ហាងកាហ្វេរួចហើយ៖ **Modifiers**, **Cup stickers** និង **Queue number**។" },
+          { type: "plan", text: "ជម្រើសភេសជ្ជៈ ស្ទីកគ័រកែវ លេខរង់ចាំ និងទំហំភេសជ្ជៈ ត្រូវការ **Standard**។ លើ Free និង Starter អ្នកនៅតែអាចលក់ភេសជ្ជៈពី POS បាន។" },
         ],
       },
       {
         id: "features",
         title: "១. ពិនិត្យមុខងារហាងកាហ្វេ",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "System Setting › Store Features" },
@@ -224,12 +233,14 @@ const cafe: DocGuide = {
               ["ទឹកបរិសុទ្ធ", "ភេសជ្ជៈដប", "តម្លៃតែមួយ $0.50", "បាទ/ចាស"],
             ],
           },
+          { type: "plan", text: "ទំហំត្រូវការ **Standard**។ លើ Free និង Starter សូមបញ្ចូលទំហំនីមួយៗជាទំនិញដាច់ដោយឡែក ដូចជា Iced Latte M។ ការតាមដានស្តុកត្រូវការ **Starter**។" },
           { type: "image", id: "cafe-drink-variants", alt: "ភេសជ្ជៈដែលមានទំហំផ្សេងៗ", capture: "Inventory › Items, editing Iced Latte with Small, Medium and Large variants and their prices." },
         ],
       },
       {
         id: "modifiers",
         title: "៤. បង្កើតក្រុមជម្រើស (Modifier Groups)",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "System Setting › Modules › Items Management › Modifier Groups" },
@@ -260,6 +271,7 @@ const cafe: DocGuide = {
       {
         id: "stickers",
         title: "៥. រៀបចំម៉ាស៊ីនព្រីនស្ទីគ័រកែវ",
+        plan: "STANDARD",
         edition: "desktop",
         blocks: [
           { type: "path", text: "POS › ឈ្មោះរបស់អ្នក (ខាងស្តាំលើ) › Cup Sticker Printer" },
@@ -281,6 +293,7 @@ const cafe: DocGuide = {
               "ប្រាប់លេខរង់ចាំដល់អតិថិជន។ ស្ទីគ័រនឹងព្រីនសម្រាប់បារីស្តា។",
             ],
           },
+          { type: "plan", text: "លើ Free និង Starter POS មិនសួរទំហំ ឬជម្រើសទេ ហើយមិនព្រីនស្ទីកគ័រ ឬលេខរង់ចាំទេ។ KHQR ត្រូវការ **Starter**។" },
           { type: "image", id: "cafe-pos-modifiers", alt: "ការជ្រើសជម្រើសភេសជ្ជៈនៅលើ POS", capture: "Sales › POS with the modifier window open for an Iced Latte." },
         ],
       },
@@ -296,6 +309,7 @@ const cafe: DocGuide = {
               "តម្លៃរបស់ក្រុមជម្រើសគឺជារូបិយប័ណ្ណតែមួយ។ សូមប្រើវាលើភេសជ្ជៈដែលមានតម្លៃជារូបិយប័ណ្ណដូចគ្នា។",
             ],
           },
+          { type: "plan", text: "Purchasing ត្រូវការ **Standard**។ ចំណាយ (Expenses) ត្រូវការ **Starter**។" },
         ],
       },
     ],

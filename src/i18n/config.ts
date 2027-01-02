@@ -30,6 +30,7 @@ export const localizedPaths = new Set<string>([
   "/license/buy",
   "/request-demo",
   "/pos-packages",
+  "/simulation",
   "/signup",
   "/onboarding/business",
   "/onboarding/business-type",

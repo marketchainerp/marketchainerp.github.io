@@ -197,6 +197,98 @@
   animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* A flow badge moving between two points on the /simulation map. */
+@keyframes travel {
+  0% {
+    left: var(--from-x);
+    top: var(--from-y);
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: var(--to-x);
+    top: var(--to-y);
+    opacity: 0;
+  }
+}
+
+.animate-travel {
+  animation: travel 2.4s ease-in-out infinite;
+}
+
+/*
+ * Street scene on /simulation. --tick is the length of one simulated hour and
+ * --play pauses the street together with the clock.
+ */
+@keyframes scene-walk {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  8%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(192px);
+    opacity: 0;
+  }
+}
+
+@keyframes scene-rise {
+  0% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  25%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scene-rain {
+  from {
+    transform: translate(8px, -24px);
+  }
+  to {
+    transform: translate(0, 24px);
+  }
+}
+
+@keyframes scene-smoke {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(26px, -44px);
+    opacity: 0;
+  }
+}
+
+.scene-walk {
+  animation: scene-walk calc(var(--tick) * 2) linear both;
+  animation-play-state: var(--play);
+}
+
+.scene-rise {
+  animation: scene-rise calc(var(--tick) * 0.8) ease-out both;
+}
+
+.scene-rain {
+  animation: scene-rain 0.4s linear infinite;
+  animation-play-state: var(--play);
+}
+
+.scene-smoke {
+  animation: scene-smoke 2.1s ease-out infinite;
+  animation-play-state: var(--play);
+}
+
 @keyframes draw-line {
   from {
     stroke-dashoffset: var(--line-length, 1000);
